@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ihtishamul Hasan — Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="min-h-screen antialiased selection:bg-white selection:text-black">
+
+  <div class="grain-overlay"></div>
+
+  <!-- Animated Overhead Spotlight -->
+  <div class="overhead-spotlight"></div>
+
+  <!-- Header 3-Titik -->
+  <header
+    class="sticky top-0 left-0 right-0 z-40 px-6 md:px-12 py-2.5 md:py-3 flex items-center justify-between bg-[#0b0b0c]/75 backdrop-blur-md border-b border-white/5">
+    <a href="#" class="text-xs md:text-sm font-bold tracking-[0.16em] uppercase text-white">
+      Ihtishamul Hasan
+    </a>
+
+    <nav class="hidden sm:flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1">
+      <a href="#work" data-i18n="navWork"
+        class="px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-white/10 text-white">
+        WORK
+      </a>
+      <a href="#about" data-i18n="navAbout"
+        class="px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase text-zinc-400 hover:text-white transition-colors">
+        ABOUT
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <!-- EN / ID Language Toggle -->
+      <div
+        class="flex items-center bg-white/5 border border-white/10 rounded-full p-0.5 text-[11px] font-semibold tracking-wider"
+        role="group" aria-label="Language switcher">
+        <button type="button" data-lang-btn="en" class="px-2.5 py-1 rounded-full transition-colors bg-white text-black">
+          EN
+        </button>
+        <button type="button" data-lang-btn="id"
+          class="px-2.5 py-1 rounded-full transition-colors text-zinc-400 hover:text-white">
+          ID
+        </button>
+      </div>
+
+      <a href="#contact" data-i18n="navCta"
+        class="btn-metallic btn-metallic-sm text-[11px] font-bold tracking-[0.12em] uppercase">
+        LET'S CHAT
+      </a>
+    </div>
+  </header>
+
+  <!-- Sticky Hero Zone with Grid Backdrop -->
+  <section id="hero-sticky"
+    class="sticky top-0 z-0 min-h-[62vh] flex flex-col justify-center items-center pt-24 pb-8 px-6 md:px-12 max-w-[1440px] mx-auto text-center">
+    <div class="hero-grid pointer-events-none absolute inset-0 -z-10"></div>
+
+    <h1 data-i18n="heroTitle"
+      class="whitespace-nowrap text-[clamp(1.85rem,7.3vw,7.4rem)] font-black tracking-[-0.04em] leading-none uppercase text-white">
+      SOFTWARE ENGINEER
+    </h1>
+    <p class="mt-6 text-xs md:text-sm tracking-[0.16em] uppercase text-zinc-400 max-w-xl mx-auto leading-relaxed">
+      <span data-i18n="heroCaptionLine1">Building resilient mobile & full-stack products</span><br />
+      <span data-i18n="heroCaptionLine2">with clean architecture and sharp editorial craft.</span>
+    </p>
+
+    <!-- Continuous Partner / Client Marquee -->
+    <div
+      class="marquee-wrapper mt-12 md:mt-14 relative overflow-hidden max-w-4xl w-full py-2 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      <div id="partner-marquee-track"
+        class="marquee-track items-center gap-10 text-xs md:text-sm font-semibold tracking-[0.16em] uppercase text-zinc-400">
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Rising Over Sticky Hero -->
+  <main id="landing-view"
+    class="relative z-10 bg-gradient-to-b from-transparent via-[#0b0b0c] to-[#0b0b0c] pt-4 pb-20 px-6 md:px-12 max-w-[1440px] mx-auto">
+
+    <!-- Rak Dokumen Showcase: 6 White Cards with Ambient Glow -->
+    <section id="work" class="relative max-w-6xl mx-auto pt-4 pb-24">
+      <div class="flex items-center justify-between mb-8 text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+        <span data-i18n="workEyebrow">SELECTED WORKS (06)</span>
+        <span data-i18n="workHint">Hover to inspect • Click to expand</span>
+      </div>
+      <div id="doc-rack" class="doc-rack relative flex flex-col"></div>
+      <!-- Work Section -->
+      <section id="work" class="max-w-6xl mx-auto pt-12 pb-16 md:pb-20 px-6">
+        <!-- ... isi header #work & doc-rack kamu ... -->
+        <div id="doc-rack" class="doc-rack relative flex flex-col"></div>
+
+        <!-- CTA ke Profil GitHub (rapi di dalam #work, tidak menabrak garis #about) -->
+        <div class="mt-14 flex justify-center">
+          <a href="https://github.com/shamhasan/" target="_blank" rel="noopener noreferrer"
+            class="github-cta-pop group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-zinc-950 hover:bg-zinc-200 border border-white text-sm md:text-base font-bold tracking-[0.08em] uppercase shadow-[0_0_32px_rgba(255,255,255,0.16)] transition-all">
+            <span data-i18n="workGithubCta">Explore more on GitHub</span>
+            <span aria-hidden="true"
+              class="text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&nearr;</span>
+          </a>
+        </div>
+      </section>
+    </section>
+    <div id="doc-rack" class="doc-rack relative flex flex-col"></div>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-6xl mx-auto py-20 md:py-28 border-t border-white/10">
+      <!-- Baris 1: Foto sejajar dengan About Bio + Capabilities + CTA CV -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left: B&W Silhouette Portrait with Curtain Reveal -->
+        <div class="lg:col-span-5">
+          <div
+            class="silhouette-frame reveal-curtain relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
+            <img src="assets/portrait-bw.webp" alt="Ihtishamul Hasan"
+              class="silhouette-portrait w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div
+              class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-zinc-800 to-zinc-950 text-zinc-500 p-8 text-center">
+              <svg class="w-24 h-24 mb-4 opacity-40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+              </svg>
+              <span class="text-[11px] font-mono uppercase tracking-[0.2em]">Portrait Placeholder</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Narrative, 2 Capability Cards, CTA See Full CV -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="about-stagger space-y-4">
+            <span data-i18n="aboutEyebrow"
+              class="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">ABOUT</span>
+            <h2 data-i18n="aboutHeading" class="text-2xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+              Engineering clarity from mobile UI to backend systems.
+            </h2>
+            <p data-i18n="aboutBio" class="text-sm md:text-base text-zinc-400 leading-relaxed">
+              I'm Ihtishamul Hasan — a Software Engineer based in Malang, Indonesia. I specialize in Flutter, Kotlin,
+              Go, and modern web interfaces, bridging product design with reliable, maintainable systems.
+            </p>
+          </div>
+
+          <!-- 2 Capability Cards -->
+          <div class="about-stagger grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-white/[0.04] border border-white/10">
+              <h3 data-i18n="cap1Title" class="text-sm font-bold text-white mb-2">Mobile Engineering</h3>
+              <p data-i18n="cap1Desc" class="text-xs md:text-sm text-zinc-400 leading-relaxed">
+                Production Flutter &amp; Kotlin apps with Clean Architecture, Riverpod/BLoC, and offline-first
+                reliability.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white/[0.04] border border-white/10">
+              <h3 data-i18n="cap2Title" class="text-sm font-bold text-white mb-2">Full-Stack &amp; FDE</h3>
+              <p data-i18n="cap2Desc" class="text-xs md:text-sm text-zinc-400 leading-relaxed">
+                End-to-end delivery from Go (Gin/GORM) &amp; PostgreSQL APIs to responsive React/Vue 3 dashboards.
+              </p>
+            </div>
+          </div>
+
+          <!-- CTA See Full CV -->
+          <div class="about-stagger pt-2">
+            <!-- Ganti href dengan link PDF CV atau LinkedIn kamu -->
+            <a href="https://linkedin.com/in/ihtishamul-hasan" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 hover:border-white/30 text-xs font-semibold tracking-[0.1em] uppercase text-white transition-all">
+              <span data-i18n="aboutCvCta">See My Full CV</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris 2: Full-Width Experience -->
+      <div class="about-stagger mt-20 pt-12 border-t border-white/10 space-y-6">
+        <h3 data-i18n="expHeading" class="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Experience</h3>
+        <div id="experience-list" class="divide-y divide-white/10"></div>
+      </div>
+
+      <!-- Baris 3: Monochrome Tech Stack Marquee -->
+      <div class="mt-20 pt-10 border-t border-white/10">
+        <h3 data-i18n="stackHeading"
+          class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 mb-6 text-center">Core Stack</h3>
+        <div
+          class="marquee-wrapper relative overflow-hidden w-full py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div id="tech-marquee-track" class="marquee-track-slow items-center gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative overflow-hidden w-full mx-auto py-16 md:py-36 px-6 text-center">
+      <!-- Cursor-Following Spotlight Dot Grid -->
+      <div class="contact-dot-grid pointer-events-none absolute inset-0 -z-20" aria-hidden="true"></div>
+      <div class="contact-dot-spotlight pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+      <!-- Ambient Halo Glow behind headline & CTA -->
+      <div class="contact-halo pointer-events-none" aria-hidden="true"></div>
+
+      <div
+        class="contact-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-medium text-zinc-300 mb-8">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span data-i18n="contactBadge">Available for select engineering roles &amp; collaborations</span>
+      </div>
+
+      <h2 class="contact-stagger text-4xl md:text-6xl font-black tracking-tight text-white leading-tight mb-10">
+        <span data-i18n="contactHeading">Let's build something</span><br />
+        <span data-i18n="contactHeadingItalic" class="font-editorial italic font-normal text-zinc-300">remarkably
+          solid.</span>
+      </h2>
+
+      <div class="contact-stagger flex flex-col items-center gap-4">
+        <a href="https://linkedin.com/in/ihtishamul-hasan" target="_blank" rel="noopener noreferrer"
+          class="btn-metallic contact-cta-btn" data-magnetic>
+          <span data-i18n="contactCta">Connect on LinkedIn</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+
+        <button id="contact-copy-email-btn" type="button"
+          class="text-xs font-mono text-zinc-500 hover:text-zinc-200 transition-colors">
+          <span data-i18n="contactCopyHint">or copy email: ihtishamulhasaaan@gmail.com</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Two-Column Footer -->
+
+  <footer class="relative z-10 overflow-hidden border-t border-white/10 bg-[#0b0b0c] pt-16 px-6 md:px-12">
+    <!-- LAYER 1: Teks Footer (naik di atas gambar dengan relative z-10) -->
+    <!-- 👇 ATUR POSISI TURUN TEKS DI SINI: ubah pb-32 md:pb-52 -->
+    <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-end pb-80 md:pb-78">
+      <!-- Left Column: Status + Copy Email Pill -->
+      <div class="space-y-4">
+        <p data-i18n="footerStatus" class="font-editorial italic text-xl md:text-2xl text-zinc-300">
+          Open for engineering collaborations
+        </p>
+        <p data-i18n="footerLocation" class="text-xs font-mono uppercase tracking-widest text-zinc-500">
+          Malang, ID • GMT+7
+        </p>
+
+        <div class="inline-flex items-center gap-2 p-1.5 pl-4 rounded-full bg-white/[0.04] border border-white/10">
+          <span class="text-xs md:text-sm font-mono text-zinc-200 select-all">ihtishamulhasaaan@gmail.com</span>
+          <button id="copy-email-btn" type="button"
+            class="px-3.5 py-1.5 rounded-full bg-white text-black text-[11px] font-bold uppercase tracking-wider hover:bg-zinc-200 transition-colors">
+            <span data-i18n="footerCopy">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Social Icons + Copyright -->
+      <div class="flex flex-col md:items-end gap-5">
+        <div class="flex items-center gap-3">
+          <a href="https://linkedin.com/in/ihtishamul-hasan" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="w-10 h-10 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white/30 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+          </a>
+          <a href="https://github.com/shamhasan/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            class="w-10 h-10 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white/30 transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+            </svg>
+          </a>
+        </div>
+        <p data-i18n="footerCopyright" class="text-xs text-zinc-500">
+          &copy; 2026 Ihtishamul Hasan. Crafted with Vanilla HTML, CSS &amp; JS.
+        </p>
+      </div>
+    </div>
+
+    <!-- LAYER 2: Background Artwork (hanya menempel di bawah) -->
+    <!-- 👇 ATUR TINGGI AREA GAMBAR DI SINI: ubah h-[55%] (misal h-[50%], h-[65%], atau h-72) -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] z-0 select-none">
+      <img src="assets/projects/footer.webp" alt="" aria-hidden="true"
+        class="w-full h-full object-cover object-bottom" />
+
+      <!-- 👇 ATUR GRADASI ATAS & BAWAH DI SINI -->
+      <div class="absolute inset-0"
+        style="background: linear-gradient(to bottom, #0b0b0c 0%, rgba(11, 11, 12, 0.85) 18%, rgba(11, 11, 12, 0.3) 40%, transparent 62%, transparent 90%, #0b0b0c 100%);"
+        aria-hidden="true"></div>
+    </div>
+
+  </footer>
+
+  <!-- Shared Element Morph Layer -->
+  <div id="shared-morph" class="hidden"></div>
+
+  <!-- Fullscreen Project Detail View -->
+  <div id="detail-view" class="fixed inset-0 z-[90] bg-[#0b0b0c] text-white overflow-y-auto" aria-hidden="true"
+    role="dialog" aria-modal="true">
+    <!-- Sticky Top Controls: Back (top-left) & Close (top-right) -->
+    <div
+      class="sticky top-0 z-20 flex items-center justify-between px-5 md:px-10 py-4 bg-gradient-to-b from-[#0b0b0c]/85 via-[#0b0b0c]/50 to-transparent pointer-events-none">
+      <button id="detail-back-btn" type="button"
+        class="pointer-events-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0b0b0c]/70 backdrop-blur-md border border-white/15 hover:bg-white/15 text-xs font-semibold tracking-wider uppercase text-white transition-colors">
+        <span aria-hidden="true">&larr;</span>
+        <span data-i18n="modalBack">Back</span>
+      </button>
+
+      <button id="detail-close-btn" type="button" aria-label="Close project detail"
+        class="pointer-events-auto w-10 h-10 rounded-full bg-[#0b0b0c]/70 backdrop-blur-md border border-white/15 hover:bg-white/15 text-lg leading-none text-white flex items-center justify-center transition-colors">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div id="detail-content" class="w-full -mt-[72px]"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>

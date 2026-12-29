@@ -1,0 +1,374 @@
+import { EXPERIENCE, PARTNERS, PROFILE, PROJECTS, TECH_STACK, UI_COPY } from "./data/portfolio-data.js";
+import { initProjectModal } from "./components/project-modal.js";
+
+let currentLang = "en";
+
+function getStoredLang() {
+  const saved = localStorage.getItem("lang");
+  return saved === "id" || saved === "en" ? saved : "en";
+}
+
+function applyTranslations(lang) {
+  const copy = UI_COPY[lang] || UI_COPY.en;
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (copy[key]) {
+      el.textContent = copy[key];
+    }
+  });
+
+  document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+    const isSelected = btn.getAttribute("data-lang-btn") === lang;
+    btn.classList.toggle("bg-white", isSelected);
+    btn.classList.toggle("text-black", isSelected);
+    btn.classList.toggle("text-zinc-400", !isSelected);
+  });
+}
+
+function initLanguage() {
+  currentLang = getStoredLang();
+  applyTranslations(currentLang);
+
+  document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextLang = btn.getAttribute("data-lang-btn");
+      if (nextLang && nextLang !== currentLang) {
+        currentLang = nextLang;
+        localStorage.setItem("lang", currentLang);
+        applyTranslations(currentLang);
+        renderProjects();
+        renderExperience();
+      }
+    });
+  });
+}
+
+function renderPartnerMarquee() {
+  const track = document.getElementById("partner-marquee-track");
+  if (!track) return;
+
+  const buildGroup = (isHidden) => {
+    const group = document.createElement("div");
+    group.className = "flex items-center gap-10 shrink-0";
+    if (isHidden) group.setAttribute("aria-hidden", "true");
+
+    PARTNERS.forEach((partner) => {
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = partner;
+      const dotSpan = document.createElement("span");
+      dotSpan.className = "text-zinc-700";
+      dotSpan.textContent = "•";
+      group.append(nameSpan, dotSpan);
+    });
+    return group;
+  };
+
+  track.replaceChildren(buildGroup(false), buildGroup(true));
+}
+
+function initHeroScroll() {
+  const heroSticky = document.getElementById("hero-sticky");
+  if (!heroSticky) return;
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    const progress = Math.min(Math.max(y / 520, 0), 1);
+    const opacity = 1 - progress; // 👈 turun sampai benar-benar 0 (bukan 0.08)
+
+    heroSticky.style.opacity = String(opacity);
+    heroSticky.style.transform = `scale(${1 - progress * 0.06}) translateY(${-progress * 18}px)`;
+    heroSticky.style.visibility = progress >= 1 ? "hidden" : "visible";
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+function renderProjects() {
+  const rack = document.getElementById("doc-rack");
+  if (!rack) return;
+
+  rack.replaceChildren();
+  PROJECTS.forEach((project, idx) => {
+    const card = document.createElement("article");
+    const marginClass = idx === 0 ? "" : "-mt-44 sm:-mt-48 md:-mt-52";
+    card.className = `doc-card relative ${marginClass} rounded-2xl bg-white border border-zinc-200/80 overflow-hidden shadow-2xl`;
+    card.setAttribute("data-layer", String(idx));
+    card.setAttribute("data-project-id", project.id);
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `${project.title} — ${project.category}`);
+
+    card.innerHTML = `
+      <div data-project-media class="relative w-full h-[308px] sm:h-[346px] md:h-[384px] overflow-hidden bg-white">
+        <img
+          src="${project.thumbnailSrc}"
+          alt="${project.title}"
+          class="absolute inset-0 w-full h-full object-cover"
+          onerror="this.remove();"
+        />
+
+        <!-- Scrim putih tipis di atas agar title gelap selalu terbaca -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/85 via-white/40 to-transparent"></div>
+
+        <!-- Title di atas tengah, diperkecil -->
+        <div class="relative z-10 flex items-center justify-center pt-4 px-4 select-none">
+          <h3 class="text-xs md:text-sm font-semibold tracking-[0.14em] uppercase text-zinc-950">
+            ${project.title}
+          </h3>
+        </div>
+      </div>
+    `;
+
+    rack.appendChild(card);
+  });
+}
+
+function initDocumentRackHover() {
+  const rack = document.getElementById("doc-rack");
+  if (!rack) return;
+
+  rack.addEventListener("mouseover", (e) => {
+    const card = e.target.closest(".doc-card");
+    if (!card) return;
+    rack.classList.add("has-hover");
+    rack.querySelectorAll(".doc-card").forEach((c) => c.classList.toggle("is-active", c === card));
+  });
+
+  rack.addEventListener("mouseleave", () => {
+    rack.classList.remove("has-hover");
+    rack.querySelectorAll(".doc-card").forEach((c) => c.classList.remove("is-active"));
+  });
+}
+
+function renderExperience() {
+  const list = document.getElementById("experience-list");
+  if (!list) return;
+
+  list.replaceChildren();
+  EXPERIENCE.forEach((exp) => {
+    const item = document.createElement("div");
+    item.className = "grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 py-7 first:pt-2 last:pb-2";
+    item.innerHTML = `
+      <div class="md:col-span-4 space-y-1">
+        <h4 class="text-base font-bold text-white tracking-tight">${exp.company}</h4>
+        <p class="text-xs font-mono text-zinc-500">${exp.period}</p>
+      </div>
+      <div class="md:col-span-8 space-y-2">
+        <p class="text-sm font-medium text-zinc-200">${exp.role[currentLang]}</p>
+        <p class="text-sm text-zinc-400 leading-relaxed max-w-2xl">${exp.summary[currentLang]}</p>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function renderTechStack() {
+  const track = document.getElementById("tech-marquee-track");
+  if (!track) return;
+
+  const buildGroup = (isHidden) => {
+    const group = document.createElement("div");
+    group.className = "flex items-center gap-4 shrink-0";
+    if (isHidden) group.setAttribute("aria-hidden", "true");
+
+    TECH_STACK.forEach((tech) => {
+      const pill = document.createElement("span");
+      pill.className = "px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-zinc-300 whitespace-nowrap";
+      pill.textContent = tech;
+      group.appendChild(pill);
+    });
+    return group;
+  };
+
+  track.replaceChildren(buildGroup(false), buildGroup(true));
+}
+
+function initAboutObserver() {
+  const about = document.getElementById("about");
+  if (!about) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        about.classList.toggle("in-view", entry.isIntersecting);
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  observer.observe(about);
+}
+
+function initCopyEmail() {
+  const btn = document.getElementById("copy-email-btn");
+  if (!btn) return;
+
+  btn.addEventListener("click", async () => {
+    const copy = UI_COPY[currentLang] || UI_COPY.en;
+    const labelEl = btn.querySelector("[data-i18n='footerCopy']");
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      if (labelEl) labelEl.textContent = copy.footerCopied;
+    } catch {
+      if (labelEl) labelEl.textContent = copy.footerCopyFailed;
+    }
+    setTimeout(() => {
+      const latestCopy = UI_COPY[currentLang] || UI_COPY.en;
+      if (labelEl) labelEl.textContent = latestCopy.footerCopy;
+    }, 2000);
+  });
+}
+
+function initSmoothScroll() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let currentY = window.scrollY;
+  let targetY = window.scrollY;
+  let rafId = null;
+
+  const ease = 0.045;
+  const speed = 0.65;
+
+  const isModalActive = () => {
+    const detail = document.getElementById("detail-view");
+    return Boolean(detail && detail.classList.contains("is-open"));
+  };
+
+  const clampTarget = () => {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    targetY = Math.min(Math.max(targetY, 0), maxScroll);
+  };
+
+  const step = () => {
+    const diff = targetY - currentY;
+    currentY += diff * ease;
+    window.scrollTo({ top: currentY, behavior: "instant" });
+
+    if (Math.abs(diff) > 0.25) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      currentY = targetY;
+      window.scrollTo({ top: currentY, behavior: "instant" });
+      rafId = null;
+    }
+  };
+
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (isModalActive() || e.ctrlKey) return;
+      e.preventDefault();
+      targetY += e.deltaY * speed;
+      clampTarget();
+      if (!rafId) {
+        rafId = requestAnimationFrame(step);
+      }
+    },
+    { passive: false }
+  );
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!rafId) {
+        currentY = window.scrollY;
+        targetY = window.scrollY;
+      }
+    },
+    { passive: true }
+  );
+}
+
+function initGithubCtaPop() {
+  const cta = document.querySelector(".github-cta-pop");
+  if (!cta) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          cta.classList.add("is-popped");
+          observer.unobserve(cta);
+        }
+      });
+    },
+    {
+      threshold: 0.1, // Cukup 10% terlihat langsung pop
+      rootMargin: "0px 0px -20px 0px",
+    }
+  );
+
+  observer.observe(cta);
+}
+
+function initContactSection() {
+  const contactSection = document.getElementById("contact");
+  if (contactSection) {
+    const contactObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          contactSection.classList.toggle("in-view", entry.isIntersecting);
+        });
+      },
+      { threshold: 0.25 }
+    );
+    contactObserver.observe(contactSection);
+
+    contactSection.addEventListener("mousemove", (e) => {
+      const rect = contactSection.getBoundingClientRect();
+      contactSection.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      contactSection.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  }
+
+  const contactCopyBtn = document.getElementById("contact-copy-email-btn");
+  if (contactCopyBtn) {
+    contactCopyBtn.addEventListener("click", async () => {
+      const span = contactCopyBtn.querySelector("span");
+      const originalText = span ? span.textContent : "";
+      try {
+        await navigator.clipboard.writeText(PROFILE.email);
+        if (span) span.textContent = "Copied!";
+      } catch {
+        if (span) span.textContent = "Failed";
+      }
+      setTimeout(() => {
+        if (span) span.textContent = originalText;
+      }, 1800);
+    });
+  }
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+      const strength = 0.28;
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * strength;
+        const y = (e.clientY - rect.top - rect.height / 2) * strength;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initLanguage();
+  renderPartnerMarquee();
+  initHeroScroll();
+  renderProjects();
+  initDocumentRackHover();
+  initProjectModal({ getLang: () => currentLang });
+  renderExperience();
+  renderTechStack();
+  initAboutObserver();
+  initCopyEmail();
+  initSmoothScroll();
+  initContactSection();
+  initGithubCtaPop();
+});

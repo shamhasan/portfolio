@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ihtishamul Hasan — Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #0b0b0c;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    /* Subtle film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Overhead Grid & Spotlight */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 25%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 25%, transparent 100%);
+    }
+
+    .footer-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    @keyframes spotlight-rise {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-40px) scale(0.75);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+    }
+
+    .overhead-spotlight {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      width: min(1100px, 140vw);
+      height: 520px;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        ellipse 60% 55% at 50% 15%,
+        rgba(226, 232, 240, 0.28) 0%,
+        rgba(148, 163, 184, 0.14) 38%,
+        rgba(15, 23, 42, 0.06) 65%,
+        transparent 100%
+      );
+      filter: blur(28px);
+      animation: spotlight-rise 2.2s var(--ease-out-expo) forwards;
+    }
+
+    /* Continuous marquees */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee-track-slow {
+      display: flex;
+      width: max-content;
+      animation: marquee 36s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-wrapper:hover .marquee-track-slow {
+      animation-play-state: paused;
+    }
+
+    /* Sticky Hero */
+    #hero-sticky {
+      transition: transform 0.1s linear, opacity 0.1s linear;
+      will-change: transform, opacity;
+    }
+
+    /* Top-down perspective rack: back-to-front */
+    .doc-rack {
+      perspective: 1400px;
+      perspective-origin: 50% 0%;
+    }
+
+    .doc-card {
+      transform-origin: center top;
+      transition:
+        transform 0.45s var(--ease-out-expo),
+        box-shadow 0.4s ease;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    /* Header ALWAYS sharp & fully opaque */
+    .doc-header {
+      filter: none !important;
+      opacity: 1 !important;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Only body blurs */
+    .doc-body {
+      transition: filter 0.4s ease, opacity 0.4s ease;
+      will-change: filter, opacity;
+    }
+
+    /* Back-to-front depth stack (z-index stays fixed on hover) */
+    .doc-card[data-layer="0"] {
+      z-index: 10;
+      transform: translateY(0px) rotateX(-13deg) scale(0.94);
+      box-shadow: 0 0 42px -10px rgba(255, 255, 255, 0.22), 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+    }
+    .doc-card[data-layer="1"] {
+      z-index: 20;
+      transform: translateY(0px) rotateX(-13deg) scale(0.96);
+      box-shadow: 0 0 46px -10px rgba(255, 255, 255, 0.25), 0 26px 65px -18px rgba(0, 0, 0, 0.88);
+    }
+    .doc-card[data-layer="2"] {
+      z-index: 30;
+      transform: translateY(0px) rotateX(-13deg) scale(0.98);
+      box-shadow: 0 0 50px -10px rgba(255, 255, 255, 0.28), 0 28px 70px -18px rgba(0, 0, 0, 0.9);
+    }
+    .doc-card[data-layer="3"] {
+      z-index: 40;
+      transform: translateY(0px) rotateX(-13deg) scale(1);
+      box-shadow: 0 0 60px -8px rgba(255, 255, 255, 0.34), 0 34px 80px -20px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Default blur on body only */
+    .doc-card[data-layer="0"] .doc-body { filter: blur(4px); opacity: 0.52; }
+    .doc-card[data-layer="1"] .doc-body { filter: blur(3px); opacity: 0.68; }
+    .doc-card[data-layer="2"] .doc-body { filter: blur(1.8px); opacity: 0.82; }
+    .doc-card[data-layer="3"] .doc-body { filter: blur(0px); opacity: 1; }
+
+    /* Subtle hover lift in place — does NOT jump z-index */
+    .doc-card[data-layer="0"].is-active { transform: translateY(-12px) rotateX(-11deg) scale(0.945); }
+    .doc-card[data-layer="1"].is-active { transform: translateY(-12px) rotateX(-11deg) scale(0.965); }
+    .doc-card[data-layer="2"].is-active { transform: translateY(-12px) rotateX(-11deg) scale(0.985); }
+    .doc-card[data-layer="3"].is-active { transform: translateY(-12px) rotateX(-11deg) scale(1.005); }
+
+    .doc-card.is-active {
+      box-shadow:
+        0 0 70px -6px rgba(255, 255, 255, 0.4),
+        0 0 28px -6px rgba(96, 165, 250, 0.3),
+        0 32px 80px -20px rgba(0, 0, 0, 0.92);
+    }
+    .doc-card.is-active .doc-body {
+      filter: blur(0px) !important;
+      opacity: 1 !important;
+    }
+
+    /* While hovering one card, blur OTHER cards' bodies only */
+    .doc-rack.has-hover .doc-card:not(.is-active) .doc-body {
+      filter: blur(4.5px);
+      opacity: 0.4;
+    }
+
+    /* About Section Scroll Reveal (Replays every time it enters viewport) */
+    .reveal-curtain {
+      clip-path: inset(100% 0 0 0 round 1rem);
+      opacity: 0.2;
+      transition: clip-path 0.9s var(--ease-out-expo), opacity 0.7s ease;
+    }
+    #about.in-view .reveal-curtain {
+      clip-path: inset(0 0 0 0 round 1rem);
+      opacity: 1;
+    }
+
+    .about-stagger {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+    #about.in-view .about-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #about.in-view .about-stagger:nth-child(2) { transition-delay: 0.08s; }
+    #about.in-view .about-stagger:nth-child(3) { transition-delay: 0.16s; }
+    #about.in-view .about-stagger:nth-child(4) { transition-delay: 0.24s; }
+
+    /* High-contrast B&W silhouette portrait */
+    .silhouette-portrait {
+      filter: grayscale(100%) contrast(1.85) brightness(0.75);
+      transition: filter 0.55s ease, transform 0.7s var(--ease-out-expo);
+    }
+    .silhouette-frame:hover .silhouette-portrait {
+      filter: grayscale(100%) contrast(1.45) brightness(0.92);
+      transform: scale(1.04);
+    }
+
+    /* 3D Metallic CTA Button */
+    .btn-metallic {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.95rem 2rem;
+      border-radius: 9999px;
+      color: #18181b;
+      font-weight: 600;
+      font-size: 0.925rem;
+      letter-spacing: -0.01em;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 48%, #c4c4cc 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.22),
+        0 10px 28px -6px rgba(255, 255, 255, 0.28),
+        0 4px 12px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.3s ease;
+    }
+    .btn-metallic::before {
+      content: "";
+      position: absolute;
+      inset: 2px 6px auto 6px;
+      height: 44%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.1) 100%);
+      pointer-events: none;
+    }
+    .btn-metallic::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s var(--ease-out-expo);
+      pointer-events: none;
+    }
+    .btn-metallic:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 1),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.2),
+        0 14px 36px -6px rgba(255, 255, 255, 0.42),
+        0 6px 16px rgba(0, 0, 0, 0.75);
+    }
+    .btn-metallic:hover::after {
+      left: 140%;
+    }
+    .btn-metallic:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.28),
+        0 4px 14px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Footer Orbital Rings: Gray Monochrome by Default, Sequential Wave Glow on Hover */
+    .orbit-ring {
+      border-color: rgba(161, 161, 170, 0.28);
+      box-shadow: none;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    @keyframes wave-outer {
+      0%, 100% { border-color: rgba(161, 161, 170, 0.28); box-shadow: none; }
+      30%      { border-color: rgba(96, 165, 250, 0.9); box-shadow: 0 0 36px rgba(59, 130, 246, 0.55), inset 0 0 24px rgba(59, 130, 246, 0.22); }
+    }
+    @keyframes wave-mid {
+      0%, 100% { border-color: rgba(161, 161, 170, 0.28); box-shadow: none; }
+      30%      { border-color: rgba(251, 146, 60, 0.95); box-shadow: 0 0 40px rgba(249, 115, 22, 0.6), inset 0 0 24px rgba(249, 115, 22, 0.25); }
+    }
+    @keyframes wave-inner {
+      0%, 100% { border-color: rgba(161, 161, 170, 0.28); box-shadow: none; }
+      30%      { border-color: rgba(248, 113, 113, 0.98); box-shadow: 0 0 46px rgba(239, 68, 68, 0.72), inset 0 0 26px rgba(239, 68, 68, 0.3); }
+    }
+
+    footer:hover .orbit-outer { animation: wave-outer 1.8s ease-in-out infinite 0s; }
+    footer:hover .orbit-mid   { animation: wave-mid 1.8s ease-in-out infinite 0.25s; }
+    footer:hover .orbit-inner { animation: wave-inner 1.8s ease-in-out infinite 0.5s; }
+
+    /* Shared Element Morph Layer */
+    #shared-morph {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      transform-origin: top left;
+      transition: all 0.65s var(--ease-out-expo);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    /* Detail View Reveal */
+    #detail-view {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #detail-view.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #detail-view .detail-stagger {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+    }
+    #detail-view.is-open .detail-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #detail-view.is-open .detail-stagger:nth-child(2) { transition-delay: 0.08s; }
+    #detail-view.is-open .detail-stagger:nth-child(3) { transition-delay: 0.16s; }
+    #detail-view.is-open .detail-stagger:nth-child(4) { transition-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .overhead-spotlight { animation: none; opacity: 1; transform: translateX(-50%); }
+      .marquee-track, .marquee-track-slow,
+      footer:hover .orbit-outer, footer:hover .orbit-mid, footer:hover .orbit-inner {
+        animation: none;
+      }
+      .doc-card, .doc-body, .reveal-curtain, .about-stagger, #shared-morph, #detail-view, #detail-view .detail-stagger {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-white selection:text-black">
+
+  <div class="grain-overlay"></div>
+
+  <!-- Animated Overhead Spotlight -->
+  <div class="overhead-spotlight"></div>
+
+  <!-- Header 3-Titik -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-6 md:px-12 py-5 flex items-center justify-between bg-[#0b0b0c]/75 backdrop-blur-md border-b border-white/5">
+    <a href="#" class="text-xs md:text-sm font-bold tracking-[0.16em] uppercase text-white">
+      Ihtishamul Hasan
+    </a>
+
+    <nav class="hidden sm:flex items-center gap-1 bg-white/5 border border-white/10 rounded-full p-1">
+      <a href="#work" class="px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-white/10 text-white">
+        Work
+      </a>
+      <a href="#about" class="px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase text-zinc-400 hover:text-white transition-colors">
+        About
+      </a>
+    </nav>
+
+    <a href="#contact" class="px-4 py-2 rounded-sm bg-white text-black text-[11px] font-bold tracking-[0.12em] uppercase hover:bg-zinc-200 transition-colors">
+      Let's Chat
+    </a>
+  </header>
+
+  <!-- Sticky Hero Zone with Grid Backdrop -->
+  <section id="hero-sticky" class="sticky top-0 z-0 min-h-[78vh] flex flex-col justify-center items-center pt-28 pb-16 px-6 md:px-12 max-w-[1440px] mx-auto text-center">
+    <div class="hero-grid pointer-events-none absolute inset-0 -z-10"></div>
+
+    <h1 class="whitespace-nowrap text-[clamp(1.85rem,7.3vw,7.4rem)] font-black tracking-[-0.04em] leading-none uppercase text-white">
+      SOFTWARE ENGINEER
+    </h1>
+    <p class="mt-6 text-xs md:text-sm tracking-[0.16em] uppercase text-zinc-400 max-w-xl mx-auto leading-relaxed">
+      I craft resilient Flutter apps and full-stack systems<br />
+      with clean architecture and sharp product execution.
+    </p>
+
+    <!-- Continuous Partner / Client Marquee -->
+    <div class="marquee-wrapper mt-12 md:mt-14 relative overflow-hidden max-w-4xl w-full py-2 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      <div class="marquee-track items-center gap-10 text-xs md:text-sm font-semibold tracking-[0.16em] uppercase text-zinc-400">
+        <div class="flex items-center gap-10 shrink-0">
+          <span>Zerra Technologies</span>
+          <span class="text-zinc-700">•</span>
+          <span>PT Bejana Inovasi Global</span>
+          <span class="text-zinc-700">•</span>
+          <span>Lab MGM FILKOM UB</span>
+          <span class="text-zinc-700">•</span>
+          <span>Ardy’s Barbershop</span>
+          <span class="text-zinc-700">•</span>
+          <span>FioKana</span>
+          <span class="text-zinc-700">•</span>
+        </div>
+        <div class="flex items-center gap-10 shrink-0" aria-hidden="true">
+          <span>Zerra Technologies</span>
+          <span class="text-zinc-700">•</span>
+          <span>PT Bejana Inovasi Global</span>
+          <span class="text-zinc-700">•</span>
+          <span>Lab MGM FILKOM UB</span>
+          <span class="text-zinc-700">•</span>
+          <span>Ardy’s Barbershop</span>
+          <span class="text-zinc-700">•</span>
+          <span>FioKana</span>
+          <span class="text-zinc-700">•</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Rising Over Sticky Hero -->
+  <main id="landing-view" class="relative z-10 bg-gradient-to-b from-transparent via-[#0b0b0c] to-[#0b0b0c] pt-4 pb-20 px-6 md:px-12 max-w-[1440px] mx-auto">
+
+    <!-- Rak Dokumen Showcase: Larger White Cards with Ambient Glow -->
+    <section id="work" class="relative max-w-6xl mx-auto pt-4 pb-24">
+      <div class="flex items-center justify-between mb-8 text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+        <span>Selected Archive — Hover to Focus</span>
+        <span>Click BukuBiruKu to Open</span>
+      </div>
+
+      <div id="doc-rack" class="doc-rack relative flex flex-col">
+
+        <!-- Layer 0 (Furthest Back / Top Visual): BukuBiruKu -->
+        <article
+          id="card-bukubiruku"
+          data-layer="0"
+          class="doc-card relative w-full rounded-2xl bg-white text-zinc-900 border border-zinc-200 overflow-hidden"
+        >
+          <div class="doc-header px-8 py-5 flex items-center justify-between border-b border-zinc-200 bg-white">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-blue-700">BukuBiruKu</span>
+            <span class="text-[11px] font-medium tracking-[0.16em] uppercase text-zinc-500">2026 • Flutter & AI</span>
+          </div>
+          <div class="doc-body p-8 md:p-14 grid md:grid-cols-2 gap-10 items-center bg-gradient-to-br from-white via-slate-50 to-blue-50/40">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600 mb-3">Personal Money Tracker</p>
+              <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 leading-tight">
+                Scan receipts with Gemini AI & track every rupiah cleanly.
+              </h2>
+              <div class="mt-7 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-900">
+                <span>Buka Case Study</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </div>
+            <div class="rounded-xl bg-zinc-950 text-white border border-zinc-800 p-6 shadow-2xl">
+              <div class="flex items-center justify-between text-[11px] text-zinc-400 mb-4">
+                <span>Ringkasan Bulan Ini</span>
+                <span class="px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-300">SQLite + Supabase</span>
+              </div>
+              <p class="text-3xl font-bold text-white tracking-tight">Rp 4.820.000</p>
+              <p class="text-xs text-emerald-400 mt-1.5">12 transaksi tercatat • 5 dari foto nota</p>
+              <div class="mt-6 grid grid-cols-5 gap-2.5 items-end h-20">
+                <div class="bg-blue-500/35 rounded-sm h-[45%]"></div>
+                <div class="bg-blue-500/55 rounded-sm h-[70%]"></div>
+                <div class="bg-blue-400/75 rounded-sm h-[55%]"></div>
+                <div class="bg-blue-400 rounded-sm h-[95%]"></div>
+                <div class="bg-blue-500/60 rounded-sm h-[65%]"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 1: Biblio -->
+        <article
+          data-layer="1"
+          class="doc-card -mt-56 md:-mt-64 relative w-full rounded-2xl bg-slate-50 text-zinc-900 border border-zinc-200 overflow-hidden"
+        >
+          <div class="doc-header px-8 py-5 flex items-center justify-between border-b border-zinc-200 bg-slate-50">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-zinc-900">Biblio</span>
+            <span class="text-[11px] font-medium tracking-[0.16em] uppercase text-zinc-500">2026 • Flutter BYO-Backend</span>
+          </div>
+          <div class="doc-body p-10 md:p-14 h-72 flex items-center bg-gradient-to-br from-slate-50 to-zinc-100">
+            <div>
+              <h3 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950">Personal Book Inventory & Lending Tracker</h3>
+              <p class="text-base text-zinc-600 mt-3">Google Sheets via Apps Script • ISBN Scanner • Split-ABI OTA</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 2: Ardy's Barbershop -->
+        <article
+          data-layer="2"
+          class="doc-card -mt-52 md:-mt-56 relative w-full rounded-2xl bg-white text-zinc-900 border border-zinc-200 overflow-hidden"
+        >
+          <div class="doc-header px-8 py-5 flex items-center justify-between border-b border-zinc-200 bg-white">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-zinc-900">Ardy’s Barbershop</span>
+            <span class="text-[11px] font-medium tracking-[0.16em] uppercase text-zinc-500">2026 • Flutter Web</span>
+          </div>
+          <div class="doc-body p-10 md:p-14 h-72 flex items-center bg-gradient-to-br from-white to-neutral-100">
+            <div>
+              <h3 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950">Live Booking & Queue Management</h3>
+              <p class="text-base text-zinc-600 mt-3">Serving real customers on ardysbarbershop.xyz</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 3 (Frontmost): FioKana -->
+        <article
+          data-layer="3"
+          class="doc-card -mt-52 md:-mt-56 relative w-full rounded-2xl bg-zinc-50 text-zinc-900 border border-zinc-200 overflow-hidden"
+        >
+          <div class="doc-header px-8 py-5 flex items-center justify-between border-b border-zinc-200 bg-zinc-50">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-zinc-900">FioKana</span>
+            <span class="text-[11px] font-medium tracking-[0.16em] uppercase text-zinc-500">2026 • Vue & KanjiVG</span>
+          </div>
+          <div class="doc-body p-10 md:p-14 h-72 flex items-center bg-gradient-to-br from-zinc-50 to-stone-100">
+            <div>
+              <h3 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950">Hiragana & Katakana Stroke-Order Trainer</h3>
+              <p class="text-base text-zinc-600 mt-3">Zero-backend vector path evaluation with Easy & Strict modes</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- About Section: Photo Reveal + Experience Timeline + Tech Stack Carousel -->
+    <section id="about" class="mt-24 md:mt-36 max-w-5xl mx-auto border-t border-white/10 pt-24">
+      <!-- Top Grid: B&W Silhouette + Narrative -->
+      <div class="grid md:grid-cols-12 gap-12 items-center">
+        <div class="md:col-span-5">
+          <div class="silhouette-frame reveal-curtain relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80"
+              alt="Siluet hitam putih Ihtishamul Hasan"
+              class="silhouette-portrait w-full h-full object-cover"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span class="absolute bottom-5 left-5 text-[10px] uppercase tracking-[0.22em] text-zinc-300">
+              Malang, ID • GMT+7
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-6">
+          <p class="about-stagger text-xs uppercase tracking-[0.22em] text-zinc-500">About</p>
+          <h2 class="about-stagger text-3xl md:text-4xl font-bold tracking-tight text-white leading-snug">
+            Product-minded engineer bridging mobile, full-stack, and real-world deployment.
+          </h2>
+          <p class="about-stagger text-sm md:text-base text-zinc-400 leading-relaxed">
+            Mahasiswa Sistem Informasi FILKOM UB dengan latar belakang kuat di Flutter, Kotlin/Compose, dan Go REST APIs. Terbiasa menerjemahkan kebutuhan operasional ke sistem yang stabil—dari integrasi hardware ESC/POS hingga aplikasi klien yang dipakai langsung.
+          </p>
+
+          <div class="about-stagger grid sm:grid-cols-2 gap-4 pt-2 text-xs">
+            <div class="rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 p-5 transition-colors">
+              <p class="uppercase tracking-[0.16em] text-zinc-500 mb-2">Mobile & Architecture</p>
+              <p class="text-zinc-200 leading-relaxed">Flutter, Riverpod, BLoC, Provider, Clean Architecture, Kotlin & Jetpack Compose</p>
+            </div>
+            <div class="rounded-xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 p-5 transition-colors">
+              <p class="uppercase tracking-[0.16em] text-zinc-500 mb-2">Web, Backend & Delivery</p>
+              <p class="text-zinc-200 leading-relaxed">Go (Gin/GORM), React, Vue 3, Tailwind CSS, PostgreSQL, Supabase, Docker</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Experience Timeline -->
+      <div class="mt-20 pt-14 border-t border-white/10">
+        <div class="flex items-center justify-between mb-8">
+          <p class="text-xs uppercase tracking-[0.22em] text-zinc-500">Experience</p>
+          <span class="text-[11px] uppercase tracking-[0.16em] text-zinc-600">2025 — 2026</span>
+        </div>
+
+        <div class="divide-y divide-white/10 border-y border-white/10">
+          <!-- Zerra Technologies -->
+          <div class="py-6 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline group hover:bg-white/[0.02] px-2 -mx-2 rounded-lg transition-colors">
+            <div class="md:col-span-3 text-xs text-zinc-500 font-medium">2026 — Present</div>
+            <div class="md:col-span-5">
+              <h3 class="text-base font-semibold text-white">Zerra Technologies</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Contract Software Engineer</p>
+            </div>
+            <div class="md:col-span-4 text-xs text-zinc-400 leading-relaxed md:text-right">
+              Go REST APIs, web admin portal, &amp; Flutter mobile apps (Digital Library &amp; ERP).
+            </div>
+          </div>
+
+          <!-- PT Bejana Inovasi Global -->
+          <div class="py-6 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline group hover:bg-white/[0.02] px-2 -mx-2 rounded-lg transition-colors">
+            <div class="md:col-span-3 text-xs text-zinc-500 font-medium">Feb — Jun 2026</div>
+            <div class="md:col-span-5">
+              <h3 class="text-base font-semibold text-white">PT Bejana Inovasi Global</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Mobile Apps Engineer Intern</p>
+            </div>
+            <div class="md:col-span-4 text-xs text-zinc-400 leading-relaxed md:text-right">
+              Flutter production apps: Stori Studio ecosystem &amp; Dzikra (ESC/POS, QR flow, photo editor).
+            </div>
+          </div>
+
+          <!-- Lab MGM FILKOM UB -->
+          <div class="py-6 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline group hover:bg-white/[0.02] px-2 -mx-2 rounded-lg transition-colors">
+            <div class="md:col-span-3 text-xs text-zinc-500 font-medium">Mar 2026 — Present</div>
+            <div class="md:col-span-5">
+              <h3 class="text-base font-semibold text-white">Lab MGM FILKOM UB</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Coordinator of Curriculum Division</p>
+            </div>
+            <div class="md:col-span-4 text-xs text-zinc-400 leading-relaxed md:text-right">
+              Mobile, Game &amp; Multimedia tracks, assistant coordination, &amp; PAPB Kotlin teaching.
+            </div>
+          </div>
+
+          <!-- BEM FILKOM UB -->
+          <div class="py-6 grid md:grid-cols-12 gap-3 md:gap-6 items-baseline group hover:bg-white/[0.02] px-2 -mx-2 rounded-lg transition-colors">
+            <div class="md:col-span-3 text-xs text-zinc-500 font-medium">2025</div>
+            <div class="md:col-span-5">
+              <h3 class="text-base font-semibold text-white">BEM FILKOM UB</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Minister of Creative Enterprise</p>
+            </div>
+            <div class="md:col-span-4 text-xs text-zinc-400 leading-relaxed md:text-right">
+              Led creative enterprise strategy &amp; ministry operations following 2024 staff term.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monochrome Tech Stack Carousel -->
+      <div class="mt-16 pt-8">
+        <p class="text-center text-[10px] uppercase tracking-[0.26em] text-zinc-500 mb-5">
+          Core Stack &amp; Tools
+        </p>
+        <div class="marquee-wrapper relative overflow-hidden w-full py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div class="marquee-track-slow items-center gap-3">
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Flutter</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Dart</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Riverpod</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">BLoC</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Provider</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Clean Architecture</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Kotlin</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Jetpack Compose</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Go (Gin/GORM)</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">React</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Vue 3</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Tailwind CSS</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">PostgreSQL</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Supabase</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Firebase</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Docker</span>
+            </div>
+            <div class="flex items-center gap-3 shrink-0" aria-hidden="true">
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Flutter</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Dart</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Riverpod</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">BLoC</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Provider</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Clean Architecture</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Kotlin</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Jetpack Compose</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Go (Gin/GORM)</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">React</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Vue 3</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Tailwind CSS</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">PostgreSQL</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Supabase</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Firebase</span>
+              <span class="px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 text-xs font-medium text-zinc-300">Docker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA Zone (3D Metallic Button) -->
+    <section id="contact" class="mt-28 md:mt-36 max-w-4xl mx-auto border-t border-white/10 pt-20 pb-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px] font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        Open for full-time &amp; selected freelance roles
+      </div>
+
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white">Let’s build something useful.</h2>
+      <p class="mt-3 text-sm text-zinc-400 max-w-md mx-auto">
+        Jalur tercepat untuk diskusi engineering, kolaborasi produk, atau peluang FDE/mobile.
+      </p>
+
+      <div class="mt-9">
+        <a href="mailto:ihtishamulhasan@example.com" class="btn-metallic">
+          <span class="relative z-10">Start a project with me</span>
+          <span class="relative z-10 text-xs" aria-hidden="true">▶</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Two-Column Grid Footer + Sequential Orbital Artwork -->
+  <footer class="relative z-10 w-full bg-[#0b0b0c] text-zinc-300 overflow-hidden cursor-default">
+    <!-- Grid-lined two-column bar (inspired by minimal dark reference) -->
+    <div class="footer-grid border-y border-white/10">
+      <div class="max-w-[1440px] mx-auto grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/10">
+        <!-- Left: Collaboration Status + Email Copy Pill -->
+        <div class="px-6 md:px-12 py-10 flex flex-col items-start gap-4">
+          <p class="font-editorial italic text-xl md:text-2xl text-zinc-300 tracking-wide">
+            Currently open to collaborations
+          </p>
+          <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-zinc-950/90 border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <a href="mailto:ihtishamulhasan@example.com" class="text-sm text-zinc-200 hover:text-white transition-colors">
+              ihtishamulhasan@example.com
+            </a>
+            <button
+              id="copy-email-btn"
+              type="button"
+              title="Copy email"
+              class="inline-flex items-center justify-center px-2 py-1 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition-colors text-[11px]"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Social Icon Circles -->
+        <div class="px-6 md:px-12 py-10 flex flex-col items-start gap-4">
+          <p class="font-editorial italic text-xl md:text-2xl text-zinc-300 tracking-wide">
+            Connect on socials
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- LinkedIn -->
+            <button
+              type="button"
+              onclick="openInNewTab('https://linkedin.com/in/ihtishamul-hasan')"
+              aria-label="LinkedIn"
+              class="w-11 h-11 rounded-full bg-zinc-950 border border-white/10 hover:border-white/35 flex items-center justify-center text-zinc-400 hover:text-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </button>
+            <!-- GitHub -->
+            <button
+              type="button"
+              onclick="openInNewTab('https://github.com')"
+              aria-label="GitHub"
+              class="w-11 h-11 rounded-full bg-zinc-950 border border-white/10 hover:border-white/35 flex items-center justify-center text-zinc-400 hover:text-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            </button>
+            <!-- Email -->
+            <a
+              href="mailto:ihtishamulhasan@example.com"
+              aria-label="Email"
+              class="w-11 h-11 rounded-full bg-zinc-950 border border-white/10 hover:border-white/35 flex items-center justify-center text-zinc-400 hover:text-white transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+            >
+              <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Meta Row -->
+    <div class="max-w-[1440px] mx-auto px-6 md:px-12 pt-6 pb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500">
+      <span>Malang, Indonesia (GMT+7)</span>
+      <span>© 2026 Ihtishamul Hasan</span>
+    </div>
+
+    <!-- Monochrome Gray Orbital Rings (Sequential light pulse outer -> mid -> inner on hover) -->
+    <div class="relative w-full h-56 md:h-64 overflow-hidden bg-[#0b0b0c]">
+      <div class="pointer-events-none absolute inset-0 flex items-end justify-center">
+        <div class="orbit-ring orbit-outer w-[920px] h-[230px] rounded-[100%] border translate-y-24"></div>
+        <div class="orbit-ring orbit-mid absolute w-[640px] h-[165px] rounded-[100%] border translate-y-20"></div>
+        <div class="orbit-ring orbit-inner absolute w-[380px] h-[105px] rounded-[100%] border translate-y-16"></div>
+      </div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b0b0c] via-transparent to-[#0b0b0c]/45"></div>
+    </div>
+  </footer>
+
+  <!-- Floating Shared-Element Morph Container -->
+  <div id="shared-morph" class="hidden"></div>
+
+  <!-- Detail Case Study View (BukuBiruKu) -->
+  <section id="detail-view" class="fixed inset-0 z-50 bg-[#0b0b0c] overflow-y-auto px-6 md:px-12 py-24">
+    <div class="max-w-5xl mx-auto">
+      <div class="detail-stagger flex items-center justify-between mb-12">
+        <button
+          id="close-detail"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold tracking-wider uppercase text-white transition-colors"
+        >
+          ← Back to Archive
+        </button>
+        <span class="text-xs uppercase tracking-[0.18em] text-zinc-500">ESC to close</span>
+      </div>
+
+      <div class="detail-stagger">
+        <h2 class="text-[clamp(2.8rem,8vw,6.8rem)] font-black tracking-[-0.04em] leading-[0.9] uppercase text-white">
+          BukuBiruKu <span class="text-zinc-500">2026</span>
+        </h2>
+
+        <div class="mt-8 grid md:grid-cols-12 gap-8 items-start border-b border-white/10 pb-10">
+          <p class="md:col-span-8 text-sm md:text-base text-zinc-300 leading-relaxed">
+            <strong class="text-white">BukuBiruKu</strong> adalah aplikasi <strong class="text-white">money tracker Flutter</strong> berbasis <strong class="text-white">Clean Architecture (Domain, Data, Presentation)</strong> dan <strong class="text-white">Provider</strong> yang dilengkapi diagram analitik serta <strong class="text-white">integrasi Gemini API untuk pemindaian nota otomatis</strong>. Proyek ini menggunakan <strong class="text-white">Supabase SQL</strong> sebagai backend dengan skema dua tabel utama (<strong class="text-white">users &amp; transactions</strong>), serta saat ini berada dalam tahap <strong class="text-white">uji coba pengguna (real-user testing)</strong>.
+          </p>
+          <div class="md:col-span-4 md:text-right text-xs uppercase tracking-[0.16em] text-zinc-400 space-y-2">
+            <p class="text-zinc-500">Stack &amp; Architecture</p>
+            <p class="text-white">Flutter • Provider • Clean Arch</p>
+            <p class="text-white">Gemini API • Supabase SQL</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-stagger mt-12 rounded-2xl bg-gradient-to-br from-[#0f172a] via-[#132238] to-[#0b1120] border border-blue-400/20 p-8 md:p-14">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-xl bg-[#090d16] border border-white/10 p-6">
+            <p class="text-[11px] uppercase tracking-widest text-blue-400">Layer 01</p>
+            <h3 class="text-lg font-bold text-white mt-2">Presentation</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">UI modular dengan batas baris ketat &amp; state management Provider yang ringan untuk skala personal.</p>
+          </div>
+          <div class="rounded-xl bg-[#090d16] border border-white/10 p-6">
+            <p class="text-[11px] uppercase tracking-widest text-blue-400">Layer 02</p>
+            <h3 class="text-lg font-bold text-white mt-2">Domain</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Entities &amp; use cases terisolasi agar logika pencatatan transaksi mudah diuji.</p>
+          </div>
+          <div class="rounded-xl bg-[#090d16] border border-white/10 p-6">
+            <p class="text-[11px] uppercase tracking-widest text-blue-400">Layer 03</p>
+            <h3 class="text-lg font-bold text-white mt-2">Data &amp; AI OCR</h3>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Supabase SQL (users &amp; transactions) dipadukan dengan Gemini API untuk ekstraksi foto nota otomatis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-stagger mt-12 flex justify-center">
+        <button
+          type="button"
+          onclick="openInNewTab('https://github.com')"
+          class="px-7 py-3.5 rounded-full bg-white text-black text-xs font-bold tracking-[0.12em] uppercase hover:bg-zinc-200 transition-colors"
+        >
+          View Repository on GitHub ↗
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const openInNewTab = (url) => {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
+    // Scroll-linked fade on Sticky Hero
+    const heroSticky = document.getElementById('hero-sticky');
+    const updateHeroOnScroll = () => {
+      const y = window.scrollY;
+      const fadeEnd = window.innerHeight * 0.6;
+      const progress = Math.min(Math.max(y / fadeEnd, 0), 1);
+      heroSticky.style.opacity = String(1 - progress);
+      heroSticky.style.transform = `translateY(${-progress * 48}px) scale(${1 - progress * 0.04})`;
+    };
+    window.addEventListener('scroll', updateHeroOnScroll, { passive: true });
+    updateHeroOnScroll();
+
+    // About section IntersectionObserver (replays every time it enters viewport)
+    const aboutSection = document.getElementById('about');
+    const aboutObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            aboutSection.classList.add('in-view');
+          } else {
+            aboutSection.classList.remove('in-view');
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    aboutObserver.observe(aboutSection);
+
+    // Document rack hover
+    const rack = document.getElementById('doc-rack');
+    const cards = Array.from(document.querySelectorAll('.doc-card'));
+    const bukuCard = document.getElementById('card-bukubiruku');
+    const morphEl = document.getElementById('shared-morph');
+    const detailView = document.getElementById('detail-view');
+    const closeBtn = document.getElementById('close-detail');
+    const copyBtn = document.getElementById('copy-email-btn');
+
+    cards.forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        rack.classList.add('has-hover');
+        card.classList.add('is-active');
+      });
+      card.addEventListener('mouseleave', () => {
+        rack.classList.remove('has-hover');
+        card.classList.remove('is-active');
+      });
+    });
+
+    // Shared Element Open Transition
+    function openProject(card) {
+      const rect = card.getBoundingClientRect();
+      morphEl.className = 'block bg-white border border-zinc-200 shadow-2xl';
+      morphEl.style.top = rect.top + 'px';
+      morphEl.style.left = rect.left + 'px';
+      morphEl.style.width = rect.width + 'px';
+      morphEl.style.height = rect.height + 'px';
+      morphEl.style.borderRadius = '16px';
+      morphEl.style.opacity = '1';
+
+      requestAnimationFrame(() => {
+        morphEl.style.top = '0px';
+        morphEl.style.left = '0px';
+        morphEl.style.width = '100vw';
+        morphEl.style.height = '100vh';
+        morphEl.style.borderRadius = '0px';
+      });
+
+      setTimeout(() => {
+        detailView.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        morphEl.style.opacity = '0';
+        setTimeout(() => {
+          morphEl.className = 'hidden';
+        }, 300);
+      }, 380);
+    }
+
+    // Shared Element Close Transition
+    function closeProject() {
+      if (!detailView.classList.contains('is-open')) return;
+      const targetRect = bukuCard.getBoundingClientRect();
+
+      detailView.classList.remove('is-open');
+      document.body.style.overflow = '';
+
+      morphEl.className = 'block bg-white border border-zinc-200 shadow-2xl';
+      morphEl.style.top = '0px';
+      morphEl.style.left = '0px';
+      morphEl.style.width = '100vw';
+      morphEl.style.height = '100vh';
+      morphEl.style.borderRadius = '0px';
+      morphEl.style.opacity = '1';
+
+      requestAnimationFrame(() => {
+        morphEl.style.top = targetRect.top + 'px';
+        morphEl.style.left = targetRect.left + 'px';
+        morphEl.style.width = targetRect.width + 'px';
+        morphEl.style.height = targetRect.height + 'px';
+        morphEl.style.borderRadius = '16px';
+        morphEl.style.opacity = '0';
+      });
+
+      setTimeout(() => {
+        morphEl.className = 'hidden';
+      }, 550);
+    }
+
+    bukuCard.addEventListener('click', () => openProject(bukuCard));
+    closeBtn.addEventListener('click', closeProject);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProject();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const email = 'ihtishamulhasan@example.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+      } catch {
+        copyBtn.textContent = 'Failed';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>
