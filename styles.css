@@ -111,22 +111,18 @@ body {
 
 .doc-card {
   transform-origin: center top;
-  will-change: transform, box-shadow, border-color;
+  will-change: transform, box-shadow;
   cursor: pointer;
 
-  /* Border putih lembut di pinggir kartu */
-  border: 1px solid rgba(255, 255, 255, 0.35);
-
-  /* Pendar cahaya putih tipis saat kondisi normal */
+  /* Bayangan gelap tebal ke atas & sekeliling SEBELUM di-hover */
   box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 22px rgba(255, 255, 255, 0.08);
+    0 -18px 40px rgba(0, 0, 0, 0.7),
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
 
   transition:
     transform 0.45s var(--ease-out-expo),
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
+    box-shadow 0.4s ease;
 }
 
 /* Header ALWAYS sharp & fully opaque */
@@ -191,15 +187,15 @@ body {
 .doc-card[data-layer="4"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.985); }
 .doc-card[data-layer="5"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(1.005); }
 
-/* Transisi ke pendar cahaya putih yang lebih terang saat hover / aktif */
 .doc-card:hover,
 .doc-card.is-active {
-  border-color: rgba(255, 255, 255, 0.8);
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.25),
-    0 0 36px rgba(255, 255, 255, 0.22);
+    0 -22px 48px rgba(0, 0, 0, 0.8),
+    0 30px 70px rgba(0, 0, 0, 0.85),
+    0 0 32px rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.35);
 }
+
 .doc-card.is-active .doc-body {
   filter: blur(0px) !important;
   opacity: 1 !important;

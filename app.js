@@ -94,7 +94,7 @@ function renderProjects() {
   PROJECTS.forEach((project, idx) => {
     const card = document.createElement("article");
     const marginClass = idx === 0 ? "" : "-mt-44 sm:-mt-48 md:-mt-52";
-    card.className = `doc-card relative ${marginClass} rounded-2xl bg-white border border-zinc-200/80 overflow-hidden shadow-2xl`;
+    card.className = `doc-card relative ${marginClass} rounded-2xl bg-white overflow-hidden`;
     card.setAttribute("data-layer", String(idx));
     card.setAttribute("data-project-id", project.id);
     card.setAttribute("tabindex", "0");
@@ -110,11 +110,8 @@ function renderProjects() {
           onerror="this.remove();"
         />
 
-        <!-- Scrim putih tipis di atas agar title gelap selalu terbaca -->
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/85 via-white/40 to-transparent"></div>
-
-        <!-- Title di atas tengah, diperkecil -->
-        <div class="relative z-10 flex items-center justify-center pt-4 px-4 select-none">
+        <!-- Bar title frosted glass (blur sepanjang lebar atas kartu) -->
+        <div class="relative z-20 flex items-center justify-center w-full h-11 md:h-12 bg-white/55 backdrop-blur-md border-b border-white/40 select-none">
           <h3 class="text-xs md:text-sm font-semibold tracking-[0.14em] uppercase text-zinc-950">
             ${project.title}
           </h3>
