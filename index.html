@@ -83,27 +83,36 @@
     class="relative z-10 bg-gradient-to-b from-transparent via-[#0b0b0c] to-[#0b0b0c] -mt-4 pt-0 pb-20 px-6 md:px-12 max-w-[1440px] mx-auto">
 
     <!-- Rak Dokumen Showcase: 6 White Cards with Ambient Glow -->
-    <section id="work" class="relative max-w-6xl mx-auto pt-0 pb-24">
+    <!-- Rak Dokumen Showcase -->
+    <section id="work" class="relative max-w-6xl mx-auto pt-0 pb-10 md:pb-12">
       <div class="flex items-center justify-between mb-5 text-[11px] uppercase tracking-[0.2em] text-zinc-500">
         <span data-i18n="workEyebrow">SELECTED WORKS (06)</span>
         <span data-i18n="workHint">Hover to inspect • Click to expand</span>
       </div>
       <div id="doc-rack" class="doc-rack relative flex flex-col"></div>
-      <!-- Work Section -->
-      <section id="work" class="max-w-6xl mx-auto pt-12 pb-16 md:pb-20 px-6">
-        <!-- ... isi header #work & doc-rack kamu ... -->
-        <div id="doc-rack" class="doc-rack relative flex flex-col"></div>
 
-        <!-- CTA ke Profil GitHub (rapi di dalam #work, tidak menabrak garis #about) -->
-        <div class="mt-14 flex justify-center">
+      <!-- CTA ke Profil GitHub -->
+      <div class="mt-12 md:mt-14 flex justify-center">
+        <div class="github-deck-wrap relative inline-flex items-center justify-center">
+          <span class="github-cta-glow" aria-hidden="true"></span>
+
+          <div class="github-peek-stack" aria-hidden="true">
+            <img src="assets/stickers/flutter.webp" alt="" class="peek-sticker s-1" decoding="async" />
+            <img src="assets/stickers/kotlin.webp" alt="" class="peek-sticker s-2" decoding="async" />
+            <img src="assets/stickers/github.webp" alt="" class="peek-sticker s-3" decoding="async" />
+            <img src="assets/stickers/react-ts.webp" alt="" class="peek-sticker s-4" decoding="async" />
+            <img src="assets/stickers/go.webp" alt="" class="peek-sticker s-5" decoding="async" />
+          </div>
+
           <a href="https://github.com/shamhasan/" target="_blank" rel="noopener noreferrer"
-            class="github-cta-pop group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-zinc-950 hover:bg-zinc-200 border border-white text-sm md:text-base font-bold tracking-[0.08em] uppercase shadow-[0_0_32px_rgba(255,255,255,0.16)] transition-all">
+            class="github-cta-pop btn-metallic github-cta-metallic group relative z-10 inline-flex items-center gap-3"
+            data-magnetic>
             <span data-i18n="workGithubCta">Explore more on GitHub</span>
             <span aria-hidden="true"
               class="text-base transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&nearr;</span>
           </a>
         </div>
-      </section>
+      </div>
     </section>
     <div id="doc-rack" class="doc-rack relative flex flex-col"></div>
 
@@ -289,10 +298,23 @@
 
   </footer>
 
+  <!-- Clip-path U untuk bottom blur veil -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <defs>
+      <clipPath id="bottom-veil-u" clipPathUnits="objectBoundingBox">
+        <path d="M 0,0 Q 0.5,0.88 1,0 L 1,1 L 0,1 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
   <!-- Shared Element Morph Layer -->
   <div id="shared-morph" class="hidden"></div>
-
-  <!-- Fullscreen Project Detail View -->
+  <div id="bottom-blur-veil" aria-hidden="true">
+    <div class="veil-layer veil-1"></div>
+    <div class="veil-layer veil-2"></div>
+    <div class="veil-layer veil-3"></div>
+    <div class="veil-tint"></div>
+  </div> <!-- Fullscreen Project Detail View -->
   <div id="detail-view" class="fixed inset-0 z-[90] bg-[#0b0b0c] text-white overflow-y-auto" aria-hidden="true"
     role="dialog" aria-modal="true">
     <!-- Sticky Top Controls: Back (top-left) & Close (top-right) -->

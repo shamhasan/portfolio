@@ -106,7 +106,7 @@ export const PROJECTS = [
     externalUrl: "https://github.com/shamhasan/",
     accentClass: "text-amber-600",
     surfaceClass: "bg-slate-50",
-    thumbnailSrc: "assets/projects/ardys-barbershop.webp"
+    thumbnailSrc: "assets/projects/ardys_content.webp"
   },
   {
     id: "biblio",
@@ -211,7 +211,7 @@ export const PROJECTS = [
     externalUrl: "https://github.com/shamhasan/",
     accentClass: "text-teal-600",
     surfaceClass: "bg-zinc-50",
-    thumbnailSrc: "assets/projects/dzikra.webp"
+    thumbnailSrc: "assets/projects/dzikra_content.webp"
   },
   {
     id: "stori-studio",
@@ -246,7 +246,7 @@ export const PROJECTS = [
     externalUrl: "https://github.com/shamhasan/",
     accentClass: "text-violet-600",
     surfaceClass: "bg-slate-50",
-    thumbnailSrc: "assets/projects/stori-studio.webp"
+    thumbnailSrc: "assets/projects/stori_content.webp"
   },
   {
     id: "zerra-digital-library",

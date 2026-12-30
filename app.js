@@ -93,16 +93,16 @@ function renderProjects() {
   rack.replaceChildren();
   PROJECTS.forEach((project, idx) => {
     const card = document.createElement("article");
-    const marginClass = idx === 0 ? "" : "-mt-44 sm:-mt-48 md:-mt-52";
+    const marginClass = "";
     card.className = `doc-card relative ${marginClass} rounded-2xl bg-white overflow-hidden`;
     card.setAttribute("data-layer", String(idx));
     card.setAttribute("data-project-id", project.id);
     card.setAttribute("tabindex", "0");
     card.setAttribute("role", "button");
-    card.setAttribute("aria-label", `${project.title} — ${project.category}`);
+    card.setAttribute("aria-label", `${project.title} - ${project.category}`);
 
     card.innerHTML = `
-      <div data-project-media class="relative w-full h-[308px] sm:h-[346px] md:h-[384px] overflow-hidden bg-white">
+      <div data-project-media class="relative w-full h-[340px] sm:h-[380px] md:h-[400px] overflow-hidden bg-white">
         <img
           src="${project.thumbnailSrc}"
           alt="${project.title}"
@@ -110,7 +110,7 @@ function renderProjects() {
           onerror="this.remove();"
         />
 
-        <!-- Bar title frosted glass (blur sepanjang lebar atas kartu) -->
+        <!-- Bar title frosted glass di dalam container media -->
         <div class="relative z-20 flex items-center justify-center w-full h-11 md:h-12 bg-white/55 backdrop-blur-md border-b border-white/40 select-none">
           <h3 class="text-xs md:text-sm font-semibold tracking-[0.14em] uppercase text-zinc-950">
             ${project.title}
@@ -132,6 +132,14 @@ function initDocumentRackHover() {
     if (!card) return;
     rack.classList.add("has-hover");
     rack.querySelectorAll(".doc-card").forEach((c) => c.classList.toggle("is-active", c === card));
+  });
+
+  rack.addEventListener("pointermove", (e) => {
+    const card = e.target.closest(".doc-card");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--glow-x", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--glow-y", `${e.clientY - rect.top}px`);
   });
 
   rack.addEventListener("mouseleave", () => {
@@ -354,6 +362,23 @@ function initContactSection() {
   }
 }
 
+function initBottomBlurVeil() {
+  const veil = document.getElementById("bottom-blur-veil");
+  const footer = document.querySelector("footer");
+  if (!veil || !footer) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        veil.classList.toggle("is-hidden", entry.isIntersecting);
+      });
+    },
+    { threshold: 0.05 }
+  );
+
+  observer.observe(footer);
+}
+
 function initNavSpy() {
   const workLink = document.querySelector("header nav a[href='#work']");
   const aboutLink = document.querySelector("header nav a[href='#about']");
@@ -399,4 +424,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactSection();
   initGithubCtaPop();
   initNavSpy();
+  initBottomBlurVeil();
 });
