@@ -46,15 +46,18 @@ body {
 @keyframes spotlight-rise {
   0% {
     opacity: 0;
-    transform: translateX(-50%) translateY(-40px) scale(0.75);
+    transform: translateX(-50%) translateY(-60px) scale(0.5);
+    filter: blur(44px);
   }
   55% {
     opacity: 1;
-    transform: translateX(-50%) translateY(20px) scale(1.75);
+    transform: translateX(-50%) translateY(36px) scale(2.2);
+    filter: blur(20px);
   }
   100% {
-    opacity: 0.85;
+    opacity: 0.8;
     transform: translateX(-50%) translateY(0) scale(1);
+    filter: blur(30px);
   }
 }
 
@@ -66,15 +69,27 @@ body {
   height: 650px;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(
-    ellipse 72% 60% at 50% 15%,
-    rgba(226, 232, 240, 0.28) 0%,
-    rgba(148, 163, 184, 0.14) 38%,
-    rgba(15, 23, 42, 0.06) 65%,
-    transparent 100%
-  );
-  filter: blur(28px);
+  background:
+    radial-gradient(
+      ellipse 34% 48% at 50% 10%,
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(226, 232, 240, 0.2) 32%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 72% 60% at 50% 15%,
+      rgba(226, 232, 240, 0.24) 0%,
+      rgba(148, 163, 184, 0.12) 40%,
+      rgba(15, 23, 42, 0.05) 68%,
+      transparent 100%
+    );
+  filter: blur(32px);
   animation: spotlight-rise 7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.overhead-spotlight.is-scrolled {
+  opacity: 0 !important;
+  transition: opacity 0.6s ease;
 }
 
 /* Continuous marquees */
@@ -95,6 +110,43 @@ body {
 .marquee-wrapper:hover .marquee-track,
 .marquee-wrapper:hover .marquee-track-slow {
   animation-play-state: paused;
+}
+
+/* Hero headtitle: unblur + opacity + scale-down (1.10 -> 1.0, 20px -> 0px, 2.3s) */
+@keyframes hero-title-unblur {
+  0% {
+    opacity: 0;
+    filter: blur(20px);
+    transform: scale3d(1.1, 1.1, 1);
+  }
+  18% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.hero-title-unblur {
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  animation: hero-title-unblur 2.3s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.hero-title-unblur.is-settled {
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-unblur {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    will-change: auto;
+    animation: none;
+  }
 }
 
 /* Sticky Hero */
@@ -140,6 +192,7 @@ body {
 }
 
 /* Back-to-front depth stack (jarak dikalibrasi per layer) */
+/* Back-to-front depth stack (lebih rapat & menyatu dengan eyebrow) */
 .doc-card[data-layer="0"] {
   --card-scale: 0.90;
   --card-lift: 0px;
@@ -152,18 +205,18 @@ body {
 .doc-card[data-layer="1"] {
   --card-scale: 0.92;
   --card-lift: 0px;
-  --card-offset: -6px;
+  --card-offset: -4px;
   z-index: 20;
-  margin-top: calc(-12.25rem + var(--card-offset));
+  margin-top: calc(-15.5rem + var(--card-offset));
   transform: translateY(var(--card-lift)) rotateX(-13deg) scale(var(--card-scale));
   box-shadow: 0 0 42px -10px rgba(255, 255, 255, 0.21), 0 22px 58px -18px rgba(0, 0, 0, 0.85);
 }
 .doc-card[data-layer="2"] {
   --card-scale: 0.94;
   --card-lift: 0px;
-  --card-offset: -3px;
+  --card-offset: -2px;
   z-index: 30;
-  margin-top: calc(-12.25rem + var(--card-offset));
+  margin-top: calc(-15.5rem + var(--card-offset));
   transform: translateY(var(--card-lift)) rotateX(-13deg) scale(var(--card-scale));
   box-shadow: 0 0 46px -10px rgba(255, 255, 255, 0.24), 0 24px 62px -18px rgba(0, 0, 0, 0.87);
 }
@@ -172,25 +225,25 @@ body {
   --card-lift: 0px;
   --card-offset: 0px;
   z-index: 40;
-  margin-top: calc(-12.25rem + var(--card-offset));
+  margin-top: calc(-15.5rem + var(--card-offset));
   transform: translateY(var(--card-lift)) rotateX(-13deg) scale(var(--card-scale));
   box-shadow: 0 0 50px -10px rgba(255, 255, 255, 0.28), 0 28px 68px -18px rgba(0, 0, 0, 0.9);
 }
 .doc-card[data-layer="4"] {
   --card-scale: 0.98;
   --card-lift: 0px;
-  --card-offset: 3px;
+  --card-offset: 2px;
   z-index: 50;
-  margin-top: calc(-12.25rem + var(--card-offset));
+  margin-top: calc(-15.5rem + var(--card-offset));
   transform: translateY(var(--card-lift)) rotateX(-13deg) scale(var(--card-scale));
   box-shadow: 0 0 55px -9px rgba(255, 255, 255, 0.31), 0 30px 74px -19px rgba(0, 0, 0, 0.92);
 }
 .doc-card[data-layer="5"] {
   --card-scale: 1;
   --card-lift: 0px;
-  --card-offset: 6px;
+  --card-offset: 4px;
   z-index: 60;
-  margin-top: calc(-12.25rem + var(--card-offset));
+  margin-top: calc(-15.5rem + var(--card-offset));
   transform: translateY(var(--card-lift)) rotateX(-13deg) scale(var(--card-scale));
   box-shadow: 0 0 60px -8px rgba(255, 255, 255, 0.34), 0 34px 80px -20px rgba(0, 0, 0, 0.95);
 }
@@ -771,62 +824,62 @@ footer:hover .orbit-inner { animation: wave-inner 1.8s ease-in-out infinite 0.5s
   inset: 0;
 }
 
-/* Lapis 1: blur tipis (pinggir naik tinggi, tengah turun melengkung U) */
+/* Lapis 1: blur tipis (U lebih dalam & dramatis) */
 #bottom-blur-veil .veil-1 {
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
   mask-image: radial-gradient(
-    88% 125% at 50% -15%,
+    72% 145% at 50% -28%,
     transparent 0%,
-    transparent 52%,
-    rgba(0, 0, 0, 0.45) 74%,
-    #000 94%
+    transparent 62%,
+    rgba(0, 0, 0, 0.5) 79%,
+    #000 95%
   );
   -webkit-mask-image: radial-gradient(
-    88% 125% at 50% -15%,
+    72% 145% at 50% -28%,
     transparent 0%,
-    transparent 52%,
-    rgba(0, 0, 0, 0.45) 74%,
-    #000 94%
+    transparent 62%,
+    rgba(0, 0, 0, 0.5) 79%,
+    #000 95%
   );
 }
 
 /* Lapis 2: blur sedang */
 #bottom-blur-veil .veil-2 {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
   mask-image: radial-gradient(
-    82% 118% at 50% -10%,
+    66% 138% at 50% -22%,
     transparent 0%,
-    transparent 58%,
-    rgba(0, 0, 0, 0.5) 78%,
-    #000 96%
+    transparent 68%,
+    rgba(0, 0, 0, 0.58) 84%,
+    #000 97%
   );
   -webkit-mask-image: radial-gradient(
-    82% 118% at 50% -10%,
+    66% 138% at 50% -22%,
     transparent 0%,
-    transparent 58%,
-    rgba(0, 0, 0, 0.5) 78%,
-    #000 96%
+    transparent 68%,
+    rgba(0, 0, 0, 0.58) 84%,
+    #000 97%
   );
 }
 
-/* Lapis 3: blur pekat di pojok bawah kiri-kanan & tepi paling bawah */
+/* Lapis 3: blur pekat di pojok bawah kiri-kanan & tepi bawah */
 #bottom-blur-veil .veil-3 {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   mask-image: radial-gradient(
-    78% 110% at 50% -4%,
+    62% 130% at 50% -15%,
     transparent 0%,
-    transparent 64%,
-    rgba(0, 0, 0, 0.65) 84%,
+    transparent 73%,
+    rgba(0, 0, 0, 0.72) 88%,
     #000 100%
   );
   -webkit-mask-image: radial-gradient(
-    78% 110% at 50% -4%,
+    62% 130% at 50% -15%,
     transparent 0%,
-    transparent 64%,
-    rgba(0, 0, 0, 0.65) 84%,
+    transparent 73%,
+    rgba(0, 0, 0, 0.72) 88%,
     #000 100%
   );
 }
@@ -834,11 +887,11 @@ footer:hover .orbit-inner { animation: wave-inner 1.8s ease-in-out infinite 0.5s
 /* Tint mengikuti lekukan U supaya menyatu dengan #0b0b0c */
 #bottom-blur-veil .veil-tint {
   background: radial-gradient(
-    85% 120% at 50% -12%,
+    68% 140% at 50% -24%,
     rgba(11, 11, 12, 0) 0%,
-    rgba(11, 11, 12, 0) 56%,
-    rgba(11, 11, 12, 0.45) 78%,
-    rgba(11, 11, 12, 0.9) 100%
+    rgba(11, 11, 12, 0) 65%,
+    rgba(11, 11, 12, 0.58) 84%,
+    rgba(11, 11, 12, 0.94) 100%
   );
 }
 

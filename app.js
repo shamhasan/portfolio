@@ -70,16 +70,24 @@ function renderPartnerMarquee() {
 
 function initHeroScroll() {
   const heroSticky = document.getElementById("hero-sticky");
-  if (!heroSticky) return;
+  const workSection = document.getElementById("work");
+  const spotlight = document.querySelector(".overhead-spotlight");
+  if (!heroSticky || !workSection) return;
 
   const onScroll = () => {
-    const y = window.scrollY;
-    const progress = Math.min(Math.max(y / 520, 0), 1);
-    const opacity = 1 - progress; // 👈 turun sampai benar-benar 0 (bukan 0.08)
+    const workTop = workSection.getBoundingClientRect().top;
+    const startFade = window.innerHeight * 0.75;
+    const endFade = window.innerHeight * 0.18;
+    const progress = Math.min(Math.max((startFade - workTop) / (startFade - endFade), 0), 1);
+    const opacity = 1 - progress;
 
     heroSticky.style.opacity = String(opacity);
     heroSticky.style.transform = `scale(${1 - progress * 0.06}) translateY(${-progress * 18}px)`;
     heroSticky.style.visibility = progress >= 1 ? "hidden" : "visible";
+
+    if (spotlight) {
+      spotlight.classList.toggle("is-scrolled", window.scrollY > 40);
+    }
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -425,4 +433,14 @@ document.addEventListener("DOMContentLoaded", () => {
   initGithubCtaPop();
   initNavSpy();
   initBottomBlurVeil();
+  const heroTitle = document.querySelector('.hero-title-unblur');
+  if (heroTitle) {
+    heroTitle.addEventListener(
+      'animationend',
+      () => {
+        heroTitle.classList.add('is-settled');
+      },
+      { once: true }
+    );
+  }
 });
