@@ -354,6 +354,36 @@ function initContactSection() {
   }
 }
 
+function initNavSpy() {
+  const workLink = document.querySelector("header nav a[href='#work']");
+  const aboutLink = document.querySelector("header nav a[href='#about']");
+  const aboutSection = document.getElementById("about");
+  if (!workLink || !aboutLink || !aboutSection) return;
+
+  const setActive = (active) => {
+    const isAbout = active === "about";
+
+    workLink.classList.toggle("bg-white/10", !isAbout);
+    workLink.classList.toggle("text-white", !isAbout);
+    workLink.classList.toggle("text-zinc-400", isAbout);
+
+    aboutLink.classList.toggle("bg-white/10", isAbout);
+    aboutLink.classList.toggle("text-white", isAbout);
+    aboutLink.classList.toggle("text-zinc-400", !isAbout);
+  };
+
+  const updateOnScroll = () => {
+    const marker = window.scrollY + window.innerHeight * 0.35;
+    const aboutTop = aboutSection.getBoundingClientRect().top + window.scrollY;
+    setActive(marker >= aboutTop ? "about" : "work");
+  };
+
+  workLink.addEventListener("click", () => setActive("work"));
+  aboutLink.addEventListener("click", () => setActive("about"));
+  window.addEventListener("scroll", updateOnScroll, { passive: true });
+  updateOnScroll();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initLanguage();
   renderPartnerMarquee();
@@ -368,4 +398,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initSmoothScroll();
   initContactSection();
   initGithubCtaPop();
+  initNavSpy();
 });
