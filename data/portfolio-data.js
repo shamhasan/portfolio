@@ -8,7 +8,7 @@ export const PROFILE = {
 };
 
 export const PARTNERS = [
-  "Zerra Technologies",
+  "Zerra Technology",
   "PT Bejana Inovasi Global",
   "Lab MGM FILKOM UB",
   "Ardy's Barbershop"
@@ -35,12 +35,12 @@ export const TECH_STACK = [
 
 export const EXPERIENCE = [
   {
-    company: "Zerra Technologies",
+    company: "Zerra Technology",
     role: {
       en: "Software Engineer (Mobile & Full-Stack)",
       id: "Software Engineer (Mobile & Full-Stack)"
     },
-    period: "2024 — Present",
+    period: "Oktober 2026 — Present",
     summary: {
       en: "Architecting cross-platform Flutter applications, Go (Gin/GORM) backend services, and Vue 3 admin dashboards for digital library and enterprise workflows.",
       id: "Merancang aplikasi Flutter lintas platform, layanan backend Go (Gin/GORM), dan dashboard admin Vue 3 untuk perpustakaan digital serta alur kerja enterprise."
@@ -52,7 +52,7 @@ export const EXPERIENCE = [
       en: "Mobile Application Developer",
       id: "Mobile Application Developer"
     },
-    period: "2023 — 2024",
+    period: "Februari 2026 — Mei 2026",
     summary: {
       en: "Delivered production Android and Flutter applications with Clean Architecture, offline-first sync, and real-time REST API integrations.",
       id: "Mengembangkan aplikasi Android dan Flutter siap produksi dengan Clean Architecture, sinkronisasi offline-first, dan integrasi REST API real-time."
@@ -64,7 +64,7 @@ export const EXPERIENCE = [
       en: "Laboratory Assistant & Mobile Mentor",
       id: "Asisten Laboratorium & Mentor Mobile"
     },
-    period: "2022 — 2024",
+    period: "Ferbruari 2026 - present",
     summary: {
       en: "Mentored undergraduate students in mobile engineering, Kotlin, Jetpack Compose, and software architecture best practices.",
       id: "Membimbing mahasiswa dalam rekayasa aplikasi mobile, Kotlin, Jetpack Compose, dan praktik terbaik arsitektur perangkat lunak."
@@ -86,7 +86,7 @@ export const PROJECTS = [
       en: "A streamlined booking and service showcase platform built for Ardy's Barbershop, enabling customers to pick barbers, schedule slots, and track real-time queue status.",
       id: "Platform reservasi dan etalase layanan untuk Ardy's Barbershop yang memudahkan pelanggan memilih kapster, menjadwalkan sesi, dan memantau antrean secara real-time."
     },
-    stack: ["React", "Tailwind CSS", "Supabase"],
+    stack: ["Flutter", "Supabase"],
     highlights: [
       {
         title: { en: "Slot & Barber Selection", id: "Pemilihan Jadwal & Kapster" },
@@ -191,7 +191,7 @@ export const PROJECTS = [
       en: "A distraction-free spiritual companion featuring accurate prayer schedules, haptic dhikr counters, and curated morning/evening adhkar.",
       id: "Pendamping ibadah bebas distraksi dengan jadwal shalat akurat, penghitung dzikir haptik, serta kumpulan dzikir pagi dan petang."
     },
-    stack: ["Kotlin", "Jetpack Compose", "Clean Architecture"],
+    stack: ["Flutter", "Firebase", "Android", "Kotlin", "Jetpack Compose", "Clean Architecture"],
     highlights: [
       {
         title: { en: "Tactile Haptic Counter", id: "Penghitung Haptik Taktil" },

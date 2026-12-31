@@ -6,7 +6,6 @@ let isModalOpen = false;
 let getCurrentLang = () => "en";
 
 function buildMediaMarkup(project, isHero = false) {
-  const heightClass = isHero ? "w-full h-full object-cover" : "w-full h-full object-cover";
   const labelSize = isHero ? "text-xs md:text-sm" : "text-[11px]";
   return `
     <div class="relative w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-950 flex items-center justify-center overflow-hidden">
@@ -17,13 +16,12 @@ function buildMediaMarkup(project, isHero = false) {
       <img
         src="${project.thumbnailSrc}"
         alt="${project.title}"
-        class="${heightClass} absolute inset-0"
+        class="w-full h-full object-cover absolute inset-0"
         onerror="this.remove();"
       />
     </div>
   `;
 }
-
 function renderDetailContent(project, lang) {
   const container = document.getElementById("detail-content");
   if (!container || !project) return;
