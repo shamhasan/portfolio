@@ -27,6 +27,69 @@ function applyTranslations(lang) {
   });
 }
 
+let heroTypingTimer = null;
+
+function startHeroTyping(lang, initialDelay = 0) {
+  const line1El = document.querySelector("[data-i18n='heroCaptionLine1']");
+  const line2El = document.querySelector("[data-i18n='heroCaptionLine2']");
+  if (!line1El || !line2El) return;
+
+  if (heroTypingTimer) {
+    clearTimeout(heroTypingTimer);
+    heroTypingTimer = null;
+  }
+
+  document.querySelectorAll(".typing-cursor").forEach((el) => el.remove());
+
+  const copy = UI_COPY[lang] || UI_COPY.en;
+  const text1 = copy.heroCaptionLine1 || "";
+  const text2 = copy.heroCaptionLine2 || "";
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    line1El.textContent = text1;
+    line2El.textContent = text2;
+    return;
+  }
+
+  const cursor = document.createElement("span");
+  cursor.className = "typing-cursor";
+  cursor.setAttribute("aria-hidden", "true");
+
+  line1El.textContent = "";
+  line2El.textContent = "";
+  line1El.after(cursor);
+
+  const speed = 26;
+  let i = 0;
+
+  const typeLine2 = () => {
+    line2El.after(cursor);
+    let j = 0;
+    const step2 = () => {
+      if (j < text2.length) {
+        line2El.textContent += text2[j++];
+        heroTypingTimer = setTimeout(step2, speed);
+      } else {
+        heroTypingTimer = setTimeout(() => {
+          cursor.classList.add("is-done");
+        }, 900);
+      }
+    };
+    step2();
+  };
+
+  const step1 = () => {
+    if (i < text1.length) {
+      line1El.textContent += text1[i++];
+      heroTypingTimer = setTimeout(step1, speed);
+    } else {
+      heroTypingTimer = setTimeout(typeLine2, 140);
+    }
+  };
+
+  heroTypingTimer = setTimeout(step1, initialDelay);
+}
+
 function initLanguage() {
   currentLang = getStoredLang();
   applyTranslations(currentLang);
@@ -40,6 +103,7 @@ function initLanguage() {
         applyTranslations(currentLang);
         renderProjects();
         renderExperience();
+        startHeroTyping(currentLang, 0);
       }
     });
   });
@@ -493,17 +557,14 @@ function initNavSpy() {
 }
 
 function createStackItemHTML(item = {}) {
-  const visual = item.svg
-    ? `<svg class="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" ${item.stroke
-      ? 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
-      : 'fill="currentColor"'
-    } aria-hidden="true">${item.svg}</svg>`
-    : `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300 group-hover:text-white group-hover:border-white/25 transition-colors">${item.badge || ""}</span>`;
-
   return `
-    <div class="flex items-center gap-2.5 group cursor-default shrink-0">
-      ${visual}
-      <span class="text-xs font-semibold tracking-wider text-zinc-400 group-hover:text-white transition-colors">${item.label || ""}</span>
+    <div class="flex items-center justify-center shrink-0 group cursor-default" title="${item.label || ""}">
+      <img
+        src="${item.icon || ""}"
+        alt="${item.label || ""}"
+        loading="lazy"
+        class="h-9 md:h-11 w-auto object-contain opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"
+      />
     </div>
   `;
 }
@@ -526,6 +587,7 @@ function initTechMarquee() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initLanguage();
+  startHeroTyping(currentLang, 650);
   renderPartnerMarquee();
   initHeroScroll();
   renderProjects();

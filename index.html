@@ -64,7 +64,8 @@
       class="hero-title-unblur whitespace-nowrap text-[clamp(1.85rem,7.3vw,7.4rem)] font-black tracking-[-0.04em] leading-none uppercase text-white">
       SOFTWARE ENGINEER
     </h1>
-    <p class="mt-6 text-xs md:text-sm tracking-[0.16em] uppercase text-zinc-400 max-w-xl mx-auto leading-relaxed">
+    <p
+      class="mt-6 text-xs md:text-sm tracking-[0.16em] uppercase text-zinc-400 max-w-xl mx-auto leading-relaxed min-h-[3.2em]">
       <span data-i18n="heroCaptionLine1">Building resilient mobile & full-stack products</span><br />
       <span data-i18n="heroCaptionLine2">with clean architecture and sharp editorial craft.</span>
     </p>
@@ -120,7 +121,8 @@
       <div
         class="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_94%,transparent_100%)]"
         aria-hidden="true">
-        <svg id="about-scroll-svg" class="w-full h-full" viewBox="0 0 1200 1200" preserveAspectRatio="none" fill="none">
+        <svg id="about-scroll-svg" class="w-full h-full" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice"
+          fill="none">
           <defs>
             <linearGradient id="footerPaletteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.15" />
@@ -130,7 +132,7 @@
               <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.95" />
             </linearGradient>
 
-            <filter id="lineGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <filter id="lineGlow" x="-60%" y="-60%" width="220%" height="220%">
               <feGaussianBlur stdDeviation="5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
@@ -139,37 +141,43 @@
             </filter>
           </defs>
 
-          <!-- Jejak garis redup sebelum tergambar -->
+          <!-- Jejak redup (samakan persis dengan #about-scroll-line) -->
           <path id="about-scroll-track"
-            d="M 460 0 C 460 120, 260 180, 260 320 C 260 480, 480 540, 680 620 C 860 690, 940 800, 900 940 C 860 1070, 620 1110, 560 1200"
-            stroke="rgba(255,255,255,0.06)" stroke-width="1.5" opacity="0" />
+            d="M 520 0 C 520 180, 260 220, 280 390 C 300 540, 560 510, 520 360 C 490 250, 310 340, 440 560 C 580 790, 960 720, 920 930 C 890 1080, 650 1050, 710 910 C 755 810, 910 920, 770 1160 C 650 1360, 540 1440, 580 1600"
+            stroke="rgba(255,255,255,0.06)" stroke-width="3" opacity="0" />
 
-          <!-- Garis aktif yang tergambar saat scroll -->
+          <!-- Garis aktif berputar -->
           <path id="about-scroll-line"
-            d="M 460 0 C 460 120, 260 180, 260 320 C 260 480, 480 540, 680 620 C 860 690, 940 800, 900 940 C 860 1070, 620 1110, 560 1200"
-            stroke="url(#footerPaletteGrad)" stroke-width="2.5" stroke-linecap="round" filter="url(#lineGlow)"
+            d="M 520 0 C 520 180, 260 220, 280 390 C 300 540, 560 510, 520 360 C 490 250, 310 340, 440 560 C 580 790, 960 720, 920 930 C 890 1080, 650 1050, 710 910 C 755 810, 910 920, 770 1160 C 650 1360, 540 1440, 580 1600"
+            stroke="url(#footerPaletteGrad)" stroke-width="10" stroke-linecap="round" filter="url(#lineGlow)"
             opacity="0" />
 
-          <!-- Titik cahaya di ujung garis -->
-          <circle id="about-scroll-dot" cx="460" cy="0" r="5" fill="#fcd34d" filter="url(#lineGlow)" opacity="0" />
+          <circle id="about-scroll-dot" cx="520" cy="0" r="5" fill="#fcd34d" filter="url(#lineGlow)" opacity="0" />
         </svg>
       </div>
       <!-- Baris 1: Foto sejajar dengan About Bio + Capabilities + CTA CV -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <!-- Left: B&W Silhouette Portrait with Curtain Reveal -->
         <div class="lg:col-span-5">
-          <div
-            class="silhouette-frame reveal-curtain relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
-            <img src="assets/portrait-bw.webp" alt="Ihtishamul Hasan"
-              class="silhouette-portrait w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <div class="relative group">
+            <!-- Soft ambient glow behind photo card -->
             <div
-              class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-zinc-800 to-zinc-950 text-zinc-500 p-8 text-center">
-              <svg class="w-24 h-24 mb-4 opacity-40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
-              </svg>
-              <span class="text-[11px] font-mono uppercase tracking-[0.2em]">Portrait Placeholder</span>
+              class="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-tr from-white/15 via-zinc-300/10 to-sky-400/20 blur-2xl opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+              aria-hidden="true"></div>
+
+            <div
+              class="silhouette-frame reveal-curtain relative aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-900 border border-white/15 shadow-2xl">
+              <img src="assets/photocard.webp" alt="Ihtishamul Hasan"
+                class="silhouette-portrait w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div
+                class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-zinc-800 to-zinc-950 text-zinc-500 p-8 text-center">
+                <svg class="w-24 h-24 mb-4 opacity-40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" />
+                </svg>
+                <span class="text-[11px] font-mono uppercase tracking-[0.2em]">Portrait Placeholder</span>
+              </div>
             </div>
           </div>
         </div>
@@ -220,16 +228,18 @@
       <!-- Baris 2: Full-Width Experience -->
       <div class="about-stagger mt-20 pt-12 border-t border-white/10 space-y-6">
         <h3 data-i18n="expHeading" class="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Experience</h3>
-        <div id="experience-list" class="divide-y divide-white/10"></div>
+        <div id="experience-list" class="experience-frame divide-y divide-white/10"></div>
       </div>
 
-      <!-- Baris 3: Monochrome Tech Stack Marquee -->
-      <div class="mt-20 pt-10 border-t border-white/10">
+      <!-- Baris 3: Core Stack Marquee -->
+      <div class="mt-20 pt-10">
         <h3 data-i18n="stackHeading"
           class="text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-500 mb-6 text-center">Core Stack</h3>
-        <div
-          class="marquee-wrapper relative overflow-hidden w-full py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <div id="tech-marquee-track" class="marquee-track-slow items-center gap-4"></div>
+        <div id="core-stack-frame" class="core-stack-frame">
+          <div
+            class="marquee-wrapper relative overflow-hidden w-full py-2 [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)]">
+            <div id="tech-marquee-track" class="marquee-track-slow items-center gap-4"></div>
+          </div>
         </div>
       </div>
     </section>
