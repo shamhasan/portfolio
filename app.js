@@ -1,4 +1,4 @@
-import { EXPERIENCE, PARTNERS, PROFILE, PROJECTS, TECH_STACK, UI_COPY } from "./data/portfolio-data.js";
+import { CORE_STACK, EXPERIENCE, PARTNERS, PROFILE, PROJECTS, UI_COPY } from "./data/portfolio-data.js";
 import { initProjectModal } from "./components/project-modal.js";
 
 let currentLang = "en";
@@ -163,7 +163,7 @@ function renderExperience() {
   list.replaceChildren();
   EXPERIENCE.forEach((exp) => {
     const item = document.createElement("div");
-    item.className = "grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 py-7 first:pt-2 last:pb-2";
+    item.className = "relative z-10 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 py-7 first:pt-6 last:pb-6";
     item.innerHTML = `
       <div class="md:col-span-4 space-y-1">
         <h4 class="text-base font-bold text-white tracking-tight">${exp.company}</h4>
@@ -178,26 +178,101 @@ function renderExperience() {
   });
 }
 
-function renderTechStack() {
-  const track = document.getElementById("tech-marquee-track");
-  if (!track) return;
+function initAboutScrollLine() {
+  const about = document.getElementById("about");
+  const trackPath = document.getElementById("about-scroll-track");
+  const path = document.getElementById("about-scroll-line");
+  const dot = document.getElementById("about-scroll-dot");
+  if (!about || !path) return;
 
-  const buildGroup = (isHidden) => {
-    const group = document.createElement("div");
-    group.className = "flex items-center gap-4 shrink-0";
-    if (isHidden) group.setAttribute("aria-hidden", "true");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    path.style.strokeDasharray = "none";
+    path.style.strokeDashoffset = "0";
+    path.style.opacity = "1";
+    if (trackPath) trackPath.style.opacity = "1";
+    if (dot) dot.style.opacity = "0";
+    return;
+  }
 
-    TECH_STACK.forEach((tech) => {
-      const pill = document.createElement("span");
-      pill.className = "px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-zinc-300 whitespace-nowrap";
-      pill.textContent = tech;
-      group.appendChild(pill);
-    });
-    return group;
+  const length = path.getTotalLength();
+  path.style.strokeDasharray = String(length);
+  path.style.strokeDashoffset = String(length);
+  path.style.opacity = "0";
+
+  const update = () => {
+    const rect = about.getBoundingClientRect();
+    const vh = window.innerHeight;
+
+    // Mulai menggambar saat atas #about melewati 65% tinggi viewport
+    const start = vh * 0.65;
+    const end = vh * 0.55;
+    const total = Math.max(rect.height - (end - start), 1);
+    const progressed = start - rect.top;
+    const progress = Math.min(Math.max(progressed / total, 0), 1);
+
+    const visible = progress > 0.015;
+    if (trackPath) trackPath.style.opacity = rect.top < vh * 0.85 ? "1" : "0";
+    path.style.opacity = visible ? "1" : "0";
+
+    const drawLength = length * progress;
+    path.style.strokeDashoffset = String(length - drawLength);
+
+    if (dot) {
+      if (!visible || progress >= 0.999) {
+        dot.style.opacity = "0";
+      } else {
+        const pt = path.getPointAtLength(drawLength);
+        dot.setAttribute("cx", String(pt.x));
+        dot.setAttribute("cy", String(pt.y));
+        dot.style.opacity = "1";
+
+        if (progress < 0.35) {
+          dot.setAttribute("fill", "#fcd34d");
+        } else if (progress < 0.65) {
+          dot.setAttribute("fill", "#f87171");
+        } else {
+          dot.setAttribute("fill", "#e0f2fe");
+        }
+      }
+    }
   };
 
-  track.replaceChildren(buildGroup(false), buildGroup(true));
+  let ticking = false;
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
 }
+
+// function renderTechStack() {
+//   const track = document.getElementById("tech-marquee-track");
+//   if (!track) return;
+
+//   const buildGroup = (isHidden) => {
+//     const group = document.createElement("div");
+//     group.className = "flex items-center gap-4 shrink-0";
+//     if (isHidden) group.setAttribute("aria-hidden", "true");
+
+//     TECH_STACK.forEach((tech) => {
+//       const pill = document.createElement("span");
+//       pill.className = "px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-zinc-300 whitespace-nowrap";
+//       pill.textContent = tech;
+//       group.appendChild(pill);
+//     });
+//     return group;
+//   };
+
+//   track.replaceChildren(buildGroup(false), buildGroup(true));
+// }
 
 function initAboutObserver() {
   const about = document.getElementById("about");
@@ -417,6 +492,38 @@ function initNavSpy() {
   updateOnScroll();
 }
 
+function createStackItemHTML(item = {}) {
+  const visual = item.svg
+    ? `<svg class="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" ${item.stroke
+      ? 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
+      : 'fill="currentColor"'
+    } aria-hidden="true">${item.svg}</svg>`
+    : `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white/5 border border-white/10 text-zinc-300 group-hover:text-white group-hover:border-white/25 transition-colors">${item.badge || ""}</span>`;
+
+  return `
+    <div class="flex items-center gap-2.5 group cursor-default shrink-0">
+      ${visual}
+      <span class="text-xs font-semibold tracking-wider text-zinc-400 group-hover:text-white transition-colors">${item.label || ""}</span>
+    </div>
+  `;
+}
+
+function initTechMarquee() {
+  const track = document.getElementById("tech-marquee-track");
+  if (!track) return;
+
+  const itemsHTML = CORE_STACK.map(createStackItemHTML).join("");
+  const buildGroup = (isHidden) => {
+    const group = document.createElement("div");
+    group.className = "flex items-center gap-8 md:gap-10 shrink-0";
+    if (isHidden) group.setAttribute("aria-hidden", "true");
+    group.innerHTML = itemsHTML;
+    return group;
+  };
+
+  track.replaceChildren(buildGroup(false), buildGroup(true));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initLanguage();
   renderPartnerMarquee();
@@ -425,7 +532,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initDocumentRackHover();
   initProjectModal({ getLang: () => currentLang });
   renderExperience();
-  renderTechStack();
   initAboutObserver();
   initCopyEmail();
   initSmoothScroll();
@@ -433,12 +539,15 @@ document.addEventListener("DOMContentLoaded", () => {
   initGithubCtaPop();
   initNavSpy();
   initBottomBlurVeil();
-  const heroTitle = document.querySelector('.hero-title-unblur');
+  initTechMarquee();
+  initAboutScrollLine();
+
+  const heroTitle = document.querySelector(".hero-title-unblur");
   if (heroTitle) {
     heroTitle.addEventListener(
-      'animationend',
+      "animationend",
       () => {
-        heroTitle.classList.add('is-settled');
+        heroTitle.classList.add("is-settled");
       },
       { once: true }
     );
