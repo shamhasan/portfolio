@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thumbnail — Ihtishamul Hasan (1200×630)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #0b0b0c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #18181b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .font-editorial {
+      font-family: 'Instrument Serif', Georgia, serif;
+    }
+
+    /* Exact 1.91:1 Open Graph canvas (1200x630) with external dashed guide */
+    #thumbnail-canvas {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background-color: var(--bg);
+      outline: 1px dashed rgba(24, 24, 27, 0.35);
+      outline-offset: 6px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    /* Hero grid texture */
+    .thumb-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 88% 85% at 45% 30%, black 22%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 85% at 45% 30%, black 22%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Static overhead spotlight (settled peak glow for consistent screenshots) */
+    .thumb-spotlight {
+      position: absolute;
+      top: -170px;
+      left: 34%;
+      width: 980px;
+      height: 520px;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 38% 48% at 50% 25%,
+          rgba(255, 255, 255, 0.28) 0%,
+          rgba(226, 232, 240, 0.14) 36%,
+          transparent 72%),
+        radial-gradient(ellipse 72% 62% at 50% 25%,
+          rgba(226, 232, 240, 0.18) 0%,
+          rgba(148, 163, 184, 0.09) 45%,
+          transparent 78%);
+      filter: blur(30px);
+    }
+
+    /* Subtle ambient glow behind the right project stack */
+    .thumb-stack-glow {
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      width: 520px;
+      height: 460px;
+      transform: translateY(-50%);
+      background: radial-gradient(ellipse at center,
+          rgba(226, 232, 240, 0.18) 0%,
+          rgba(56, 189, 248, 0.09) 42%,
+          transparent 74%);
+      filter: blur(44px);
+      pointer-events: none;
+    }
+
+    /* Subtle film grain overlay */
+    .thumb-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      z-index: 40;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Tilted perspective stack of 3 project cards */
+    .thumb-stack {
+      position: relative;
+      width: 510px;
+      height: 480px;
+      perspective: 1200px;
+    }
+
+    .thumb-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 270px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transform-origin: center top;
+    }
+
+    .thumb-card-back {
+      top: 0;
+      z-index: 10;
+      transform: translateX(26px) rotateX(-11deg) rotateY(-5deg) scale(0.88);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      opacity: 0.82;
+    }
+
+    .thumb-card-mid {
+      top: 96px;
+      z-index: 20;
+      transform: translateX(8px) rotateX(-11deg) rotateY(-4deg) scale(0.94);
+      box-shadow:
+        0 -16px 36px rgba(0, 0, 0, 0.55),
+        0 24px 60px rgba(0, 0, 0, 0.82);
+      opacity: 0.94;
+    }
+
+    .thumb-card-front {
+      top: 196px;
+      z-index: 30;
+      transform: translateX(-12px) rotateX(-9deg) rotateY(-3deg) scale(1);
+      box-shadow:
+        0 -20px 44px rgba(0, 0, 0, 0.65),
+        0 30px 70px rgba(0, 0, 0, 0.9),
+        0 0 36px rgba(255, 255, 255, 0.16);
+    }
+
+    .thumb-card-bar {
+      position: relative;
+      z-index: 2;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #09090b;
+    }
+
+    .thumb-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sticker-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sticker-pill img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="thumbnail-canvas">
+    <!-- Background Layers -->
+    <div class="thumb-grid"></div>
+    <div class="thumb-spotlight"></div>
+    <div class="thumb-stack-glow"></div>
+    <div class="thumb-grain"></div>
+
+    <!-- Split Editorial Content -->
+    <div class="relative z-10 h-full w-full px-14 py-12 flex items-center justify-between gap-8">
+      <!-- Left Column (~52%): Identity, Role, Tagline & 5 Core Stickers -->
+      <div class="flex flex-col justify-between h-full w-[580px] py-2">
+        <!-- Top: Availability Badge + Location -->
+        <div class="flex items-center gap-3">
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/12 text-[11px] font-medium text-zinc-200 tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Available for collaborations</span>
+          </div>
+          <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500">
+            Malang, ID
+          </span>
+        </div>
+
+        <!-- Middle: Name, Role & Short EN Tagline -->
+        <div class="space-y-2">
+          <h1 class="text-[64px] font-black tracking-[-0.04em] leading-[0.96] text-white">
+            Ihtishamul<br />Hasan
+          </h1>
+          <p class="font-editorial italic text-[46px] leading-[1.08] text-zinc-300 pt-1">
+            Software Engineer
+          </p>
+          <p class="text-[15px] leading-relaxed text-zinc-400 max-w-[450px] pt-3">
+            Building resilient mobile &amp; full-stack products with clean architecture.
+          </p>
+        </div>
+
+        <!-- Bottom: 5 Core Tech Stack Stickers -->
+        <div class="flex items-center gap-3.5">
+          <div class="sticker-pill" title="Flutter">
+            <img src="assets/stickers/flutter.webp" alt="Flutter" />
+          </div>
+          <div class="sticker-pill" title="Kotlin">
+            <img src="assets/stickers/kotlin.webp" alt="Kotlin" />
+          </div>
+          <div class="sticker-pill" title="Go">
+            <img src="assets/stickers/go.webp" alt="Go" />
+          </div>
+          <div class="sticker-pill" title="React">
+            <img src="assets/stickers/react-ts.webp" alt="React" />
+          </div>
+          <div class="sticker-pill" title="PostgreSQL">
+            <img src="assets/stickers/postgresql.webp" alt="PostgreSQL" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (~48%): Tilted Stack of 3 Real Project Cards -->
+      <div class="thumb-stack shrink-0 mr-2">
+        <!-- Back: BukuBiruKu -->
+        <article class="thumb-card thumb-card-back">
+          <img src="assets/projects/bukubiruku.webp" alt="BukuBiruKu" class="thumb-card-img" />
+          <div class="thumb-card-bar">BukuBiruKu</div>
+        </article>
+
+        <!-- Mid: Biblio -->
+        <article class="thumb-card thumb-card-mid">
+          <img src="assets/projects/biblio.webp" alt="Biblio" class="thumb-card-img" />
+          <div class="thumb-card-bar">Biblio</div>
+        </article>
+
+        <!-- Front: Zerra Digital Library -->
+        <article class="thumb-card thumb-card-front">
+          <img src="assets/projects/zerra_digital_library.webp" alt="Zerra Digital Library" class="thumb-card-img" />
+          <div class="thumb-card-bar">Zerra Digital Library</div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle helper note strictly outside the screenshot frame -->
+  <p class="mt-6 text-[11px] font-mono tracking-wider text-zinc-500 select-none">
+    1200 &times; 630 px (~1.91:1) &bull; Screenshot tepat di dalam garis putus-putus (atau DevTools &rarr; Inspect
+    <code>#thumbnail-canvas</code> &rarr; Capture node screenshot)
+  </p>
+</body>
+
+</html>
