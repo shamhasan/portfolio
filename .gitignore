@@ -1,0 +1,8 @@
+# Local design/screenshot helpers
+thumbnail.html
+banner_linkedin.html
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
