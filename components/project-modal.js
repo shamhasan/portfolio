@@ -95,7 +95,7 @@ function renderDetailContent(project, lang) {
     : "";
 
   container.innerHTML = `
-    <div class="relative w-full h-[68vh] md:h-[78vh] overflow-hidden bg-zinc-900">
+    <div class="relative w-full h-[46vh] sm:h-[58vh] md:h-[78vh] overflow-hidden bg-zinc-900">
       ${buildMediaMarkup(project, true)}
       <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b0b0c] via-[#0b0b0c]/60 to-transparent"></div>
     </div>
@@ -155,7 +155,8 @@ export function openProject(projectId, sourceCard) {
 
   if (activeSourceMedia) {
     const rect = activeSourceMedia.getBoundingClientRect();
-    const targetHeight = Math.round(window.innerHeight * (window.innerWidth >= 768 ? 0.78 : 0.68));
+    const ratio = window.innerWidth >= 768 ? 0.78 : window.innerWidth >= 640 ? 0.58 : 0.46;
+    const targetHeight = Math.round(window.innerHeight * ratio);
 
     morphEl.innerHTML = buildMediaMarkup(project, false);
     morphEl.className = "block shadow-2xl";
@@ -202,7 +203,8 @@ export function closeProject() {
   const projectId = activeSourceCard ? activeSourceCard.getAttribute("data-project-id") : null;
   const project = PROJECTS.find((p) => p.id === projectId);
   const targetRect = activeSourceMedia ? activeSourceMedia.getBoundingClientRect() : null;
-  const heroHeight = Math.round(window.innerHeight * (window.innerWidth >= 768 ? 0.78 : 0.68));
+  const ratio = window.innerWidth >= 768 ? 0.78 : window.innerWidth >= 640 ? 0.58 : 0.46;
+  const heroHeight = Math.round(window.innerHeight * ratio);
 
   detailView.classList.remove("is-open");
   detailView.setAttribute("aria-hidden", "true");

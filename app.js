@@ -174,7 +174,7 @@ function renderProjects() {
     card.setAttribute("aria-label", `${project.title} - ${project.category}`);
 
     card.innerHTML = `
-      <div data-project-media class="relative w-full h-[340px] sm:h-[380px] md:h-[400px] overflow-hidden bg-white">
+      <div data-project-media class="relative w-full h-[270px] sm:h-[360px] md:h-[400px] overflow-hidden bg-white">
         <img
           src="${project.thumbnailSrc}"
           alt="${project.title}"
@@ -197,7 +197,7 @@ function renderProjects() {
 
 function initDocumentRackHover() {
   const rack = document.getElementById("doc-rack");
-  if (!rack) return;
+  if (!rack || window.matchMedia("(hover: none)").matches) return;
 
   rack.addEventListener("mouseover", (e) => {
     const card = e.target.closest(".doc-card");
@@ -585,8 +585,41 @@ function initTechMarquee() {
   track.replaceChildren(buildGroup(false), buildGroup(true));
 }
 
+function initMobileMenu() {
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const openIcon = document.getElementById("mobile-menu-icon-open");
+  const closeIcon = document.getElementById("mobile-menu-icon-close");
+  if (!btn || !menu) return;
+
+  const setOpen = (isOpen) => {
+    menu.classList.toggle("hidden", !isOpen);
+    btn.setAttribute("aria-expanded", String(isOpen));
+    if (openIcon) openIcon.classList.toggle("hidden", isOpen);
+    if (closeIcon) closeIcon.classList.toggle("hidden", !isOpen);
+  };
+
+  btn.addEventListener("click", () => {
+    const isCurrentlyOpen = !menu.classList.contains("hidden");
+    setOpen(!isCurrentlyOpen);
+  });
+
+  menu.querySelectorAll("[data-mobile-nav]").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 640) setOpen(false);
+  }, { passive: true });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initLanguage();
+  initMobileMenu();
   startHeroTyping(currentLang, 650);
   renderPartnerMarquee();
   initHeroScroll();

@@ -281,13 +281,33 @@ body {
   box-shadow: 0 0 60px -8px rgba(255, 255, 255, 0.34), 0 34px 80px -20px rgba(0, 0, 0, 0.95);
 }
 
-/* Hover lift tetap menjaga skala & kemiringan tiap layer */
-.doc-card[data-layer="0"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.905); }
-.doc-card[data-layer="1"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.925); }
-.doc-card[data-layer="2"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.945); }
-.doc-card[data-layer="3"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.965); }
-.doc-card[data-layer="4"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.985); }
-.doc-card[data-layer="5"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(1.005); }
+/* Hover lift hanya untuk perangkat dengan pointer/hover (mencegah nyangkut di layar sentuh) */
+@media (hover: hover) {
+  .doc-card[data-layer="0"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.905); }
+  .doc-card[data-layer="1"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.925); }
+  .doc-card[data-layer="2"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.945); }
+  .doc-card[data-layer="3"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.965); }
+  .doc-card[data-layer="4"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(0.985); }
+  .doc-card[data-layer="5"].is-active { transform: translateY(-52px) rotateX(-11deg) scale(1.005); }
+}
+
+/* Responsivitas Mobile (< 768px) */
+@media (max-width: 767px) {
+  .doc-card[data-layer="0"] {
+    transform: translateY(var(--card-lift)) rotateX(-9deg) scale(var(--card-scale));
+  }
+  .doc-card[data-layer="1"],
+  .doc-card[data-layer="2"],
+  .doc-card[data-layer="3"],
+  .doc-card[data-layer="4"],
+  .doc-card[data-layer="5"] {
+    margin-top: calc(-12.5rem + var(--card-offset));
+    transform: translateY(var(--card-lift)) rotateX(-9deg) scale(var(--card-scale));
+  }
+  #bottom-blur-veil {
+    height: 120px;
+  }
+}
 
 /* Default blur on body only */
 .doc-card[data-layer="0"] .doc-body { filter: blur(4.5px); opacity: 0.42; }
