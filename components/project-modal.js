@@ -4,6 +4,8 @@ const STACK_ICON_MAP = new Map(
   CORE_STACK.map((item) => [item.label.toLowerCase(), item.icon])
 );
 
+export const CV_LINK = "https://drive.google.com/file/d/1z94zfG9Y18sK2mOUYysXEW6uniho4vC9/view?usp=sharing";
+
 const STACK_ICON_ALIASES = {
   "typescript": ["assets/stickers/typescript.webp"],
   "go (gin/gorm)": [
@@ -139,6 +141,11 @@ function renderDetailContent(project, lang) {
   `;
 }
 
+function getHeroHeight() {
+  const ratio = window.innerWidth >= 768 ? 0.78 : window.innerWidth >= 640 ? 0.58 : 0.46;
+  return Math.round(window.innerHeight * ratio);
+}
+
 export function openProject(projectId, sourceCard) {
   const project = PROJECTS.find((p) => p.id === projectId);
   const morphEl = document.getElementById("shared-morph");
@@ -155,8 +162,7 @@ export function openProject(projectId, sourceCard) {
 
   if (activeSourceMedia) {
     const rect = activeSourceMedia.getBoundingClientRect();
-    const ratio = window.innerWidth >= 768 ? 0.78 : window.innerWidth >= 640 ? 0.58 : 0.46;
-    const targetHeight = Math.round(window.innerHeight * ratio);
+    const targetHeight = getHeroHeight();
 
     morphEl.innerHTML = buildMediaMarkup(project, false);
     morphEl.className = "block shadow-2xl";
@@ -203,8 +209,7 @@ export function closeProject() {
   const projectId = activeSourceCard ? activeSourceCard.getAttribute("data-project-id") : null;
   const project = PROJECTS.find((p) => p.id === projectId);
   const targetRect = activeSourceMedia ? activeSourceMedia.getBoundingClientRect() : null;
-  const ratio = window.innerWidth >= 768 ? 0.78 : window.innerWidth >= 640 ? 0.58 : 0.46;
-  const heroHeight = Math.round(window.innerHeight * ratio);
+  const heroHeight = getHeroHeight();
 
   detailView.classList.remove("is-open");
   detailView.setAttribute("aria-hidden", "true");

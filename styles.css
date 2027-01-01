@@ -36,13 +36,6 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 25%, transparent 100%);
 }
 
-.footer-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
 @keyframes spotlight-rise {
   0% {
     opacity: 0;
@@ -558,30 +551,6 @@ body {
   gap: 0.4rem;
 }
 
-/* Footer Orbital Rings: Gray Monochrome by Default, Sequential Wave Glow on Hover */
-.orbit-ring {
-  border-color: rgba(161, 161, 170, 0.28);
-  box-shadow: none;
-  transition: border-color 0.45s ease, box-shadow 0.45s ease;
-}
-
-@keyframes wave-outer {
-  0%, 100% { border-color: rgba(161, 161, 170, 0.28); box-shadow: none; }
-  30%      { border-color: rgba(96, 165, 250, 0.9); box-shadow: 0 0 36px rgba(59, 130, 246, 0.55), inset 0 0 24px rgba(59, 130, 246, 0.22); }
-}
-@keyframes wave-mid {
-  0%, 100% { border-color: rgba(161, 161, 170, 0.28); box-shadow: none; }
-  30%      { border-color: rgba(251, 146, 60, 0.95); box-shadow: 0 0 40px rgba(249, 115, 22, 0.6), inset 0 0 24px rgba(249, 115, 22, 0.25); }
-}
-@keyframes wave-inner {
-  0%, 100% { border-color: rgba(161, 161, 170, 0.28); box-shadow: none; }
-  30%      { border-color: rgba(248, 113, 113, 0.98); box-shadow: 0 0 46px rgba(239, 68, 68, 0.72), inset 0 0 26px rgba(239, 68, 68, 0.3); }
-}
-
-footer:hover .orbit-outer { animation: wave-outer 1.8s ease-in-out infinite 0s; }
-footer:hover .orbit-mid   { animation: wave-mid 1.8s ease-in-out infinite 0.25s; }
-footer:hover .orbit-inner { animation: wave-inner 1.8s ease-in-out infinite 0.5s; }
-
 /* Shared Element Morph Layer */
 #shared-morph {
   position: fixed;
@@ -624,56 +593,13 @@ footer:hover .orbit-inner { animation: wave-inner 1.8s ease-in-out infinite 0.5s
 
 @media (prefers-reduced-motion: reduce) {
   .overhead-spotlight { animation: none; opacity: 1; transform: translateX(-50%); }
-  .marquee-track, .marquee-track-slow,
-  footer:hover .orbit-outer, footer:hover .orbit-mid, footer:hover .orbit-inner {
+  .marquee-track, .marquee-track-slow {
     animation: none;
   }
   .doc-card, .doc-body, .reveal-curtain, .about-stagger, #shared-morph, #detail-view, #detail-view .detail-stagger {
     transition-duration: 0.01ms !important;
   }
-  .contact-stagger {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
 }
-
-/* Contact Section: Dot Grid, Stagger Reveal & Magnetic CTA */
-.contact-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 68% 65% at 50% 50%, black 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 65% at 50% 50%, black 20%, transparent 100%);
-  opacity: 0.45;
-  transition: opacity 0.8s var(--ease-out-expo);
-}
-#contact.in-view .contact-dot-grid {
-  opacity: 0.85;
-}
-
-.contact-stagger {
-  opacity: 0;
-  transform: translateY(22px);
-  filter: blur(4px);
-  transition:
-    opacity 0.7s var(--ease-out-expo),
-    transform 0.7s var(--ease-out-expo),
-    filter 0.7s var(--ease-out-expo);
-}
-#contact.in-view .contact-stagger {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-#contact.in-view .contact-stagger:nth-of-type(2) { transition-delay: 0.08s; }
-#contact.in-view .contact-stagger:nth-of-type(3) { transition-delay: 0.16s; }
-#contact.in-view .contact-stagger:nth-of-type(4) { transition-delay: 0.24s; }
-
-[data-magnetic] {
-  will-change: transform;
-}
-/* Animatable CSS variable for continuous radial wave sweep (outer -> inner) */
 
 /* =========================================================
    Contact Section: Cursor Spotlight Dot Grid + Ambient Halo

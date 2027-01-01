@@ -1,5 +1,5 @@
 import { CORE_STACK, EXPERIENCE, PARTNERS, PROFILE, PROJECTS, UI_COPY } from "./data/portfolio-data.js";
-import { initProjectModal } from "./components/project-modal.js";
+import { CV_LINK, initProjectModal } from "./components/project-modal.js";
 
 let currentLang = "en";
 
@@ -317,27 +317,6 @@ function initAboutScrollLine() {
   update();
 }
 
-// function renderTechStack() {
-//   const track = document.getElementById("tech-marquee-track");
-//   if (!track) return;
-
-//   const buildGroup = (isHidden) => {
-//     const group = document.createElement("div");
-//     group.className = "flex items-center gap-4 shrink-0";
-//     if (isHidden) group.setAttribute("aria-hidden", "true");
-
-//     TECH_STACK.forEach((tech) => {
-//       const pill = document.createElement("span");
-//       pill.className = "px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-zinc-300 whitespace-nowrap";
-//       pill.textContent = tech;
-//       group.appendChild(pill);
-//     });
-//     return group;
-//   };
-
-//   track.replaceChildren(buildGroup(false), buildGroup(true));
-// }
-
 function initAboutObserver() {
   const about = document.getElementById("about");
   if (!about) return;
@@ -626,6 +605,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProjects();
   initDocumentRackHover();
   initProjectModal({ getLang: () => currentLang });
+  const cvLink = document.getElementById("cv-link");
+  if (cvLink) cvLink.href = CV_LINK;
   renderExperience();
   initAboutObserver();
   initCopyEmail();
