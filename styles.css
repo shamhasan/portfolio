@@ -951,3 +951,8 @@ body {
 body:has(#detail-view.is-open) #bottom-blur-veil {
   opacity: 0;
 }
+
+body:has(#detail-view.is-open) #back-to-top-btn {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

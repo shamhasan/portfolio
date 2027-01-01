@@ -596,9 +596,39 @@ function initMobileMenu() {
   }, { passive: true });
 }
 
+function initBackToTop() {
+  const btn = document.getElementById("back-to-top-btn");
+  const footer = document.querySelector("footer");
+  if (!btn || !footer) return;
+
+  const setVisible = (visible) => {
+    btn.classList.toggle("opacity-100", visible);
+    btn.classList.toggle("translate-y-0", visible);
+    btn.classList.toggle("pointer-events-auto", visible);
+    btn.classList.toggle("opacity-0", !visible);
+    btn.classList.toggle("translate-y-4", !visible);
+    btn.classList.toggle("pointer-events-none", !visible);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => setVisible(entry.isIntersecting));
+    },
+    { threshold: 0.15 }
+  );
+
+  observer.observe(footer);
+
+  btn.addEventListener("click", () => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    window.scrollTo({ top: 0, behavior });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initLanguage();
   initMobileMenu();
+  initBackToTop();
   startHeroTyping(currentLang, 650);
   renderPartnerMarquee();
   initHeroScroll();
