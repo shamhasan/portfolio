@@ -1,4 +1,24 @@
-import { PROJECTS, UI_COPY } from "../data/portfolio-data.js";
+import { CORE_STACK, PROJECTS, UI_COPY } from "../data/portfolio-data.js";
+
+const STACK_ICON_MAP = new Map(
+  CORE_STACK.map((item) => [item.label.toLowerCase(), item.icon])
+);
+
+const STACK_ICON_ALIASES = {
+  "typescript": ["assets/stickers/typescript.webp"],
+  "go (gin/gorm)": [
+    "assets/stickers/go.webp",
+    "assets/stickers/gin.webp",
+    "assets/stickers/gorm.webp"
+  ]
+};
+
+function resolveStackIcons(tech) {
+  const key = tech.trim().toLowerCase();
+  if (STACK_ICON_ALIASES[key]) return STACK_ICON_ALIASES[key];
+  const direct = STACK_ICON_MAP.get(key);
+  return direct ? [direct] : [];
+}
 
 let activeSourceCard = null;
 let activeSourceMedia = null;
@@ -29,10 +49,25 @@ function renderDetailContent(project, lang) {
   const copy = UI_COPY[lang] || UI_COPY.en;
 
   const stackHtml = project.stack
-    .map(
-      (tech) =>
-        `<span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.06] text-zinc-200 border border-white/15">${tech}</span>`
-    )
+    .map((tech) => {
+      const icons = resolveStackIcons(tech);
+      if (icons.length === 0) {
+        return `<span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.06] text-zinc-200 border border-white/15">${tech}</span>`;
+      }
+      return icons
+        .map(
+          (src) => `
+          <span class="inline-flex items-center justify-center shrink-0" title="${tech}">
+            <img
+              src="${src}"
+              alt="${tech}"
+              loading="lazy"
+              class="h-10 md:h-12 w-auto object-contain opacity-90 hover:opacity-100 hover:scale-125 transition-all duration-300"
+            />
+          </span>`
+        )
+        .join("");
+    })
     .join("");
 
   const highlightsHtml = project.highlights
@@ -44,6 +79,20 @@ function renderDetailContent(project, lang) {
       </div>`
     )
     .join("");
+
+  const liveLabel = copy.modalLive || (lang === "id" ? "Buka Live" : "Live Demo");
+  const liveButtonHtml = project.liveUrl
+    ? `
+        <a
+          href="${project.liveUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/15 hover:border-white/30 text-sm font-semibold text-white transition-colors"
+        >
+          <span>${liveLabel}</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>`
+    : "";
 
   container.innerHTML = `
     <div class="relative w-full h-[68vh] md:h-[78vh] overflow-hidden bg-zinc-900">
@@ -70,18 +119,21 @@ function renderDetailContent(project, lang) {
       <div class="detail-stagger flex flex-col md:flex-row md:items-end justify-between gap-8 pt-6 border-t border-white/10">
         <div>
           <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 mb-3">${copy.modalStack}</h3>
-          <div class="flex flex-wrap gap-2">${stackHtml}</div>
+          <div class="flex flex-wrap items-center gap-3 md:gap-4">${stackHtml}</div>
         </div>
 
-        <a
-          href="${project.externalUrl}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-metallic shrink-0 self-start md:self-auto"
-        >
-          <span>${copy.modalVisit}</span>
-          <span aria-hidden="true">&nearr;</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-3 shrink-0 self-start md:self-auto">
+          ${liveButtonHtml}
+          <a
+            href="${project.externalUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-metallic"
+          >
+            <span>${copy.modalVisit}</span>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
       </div>
     </div>
   `;

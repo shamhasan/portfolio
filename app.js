@@ -229,11 +229,11 @@ function renderExperience() {
     const item = document.createElement("div");
     item.className = "relative z-10 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 py-7 first:pt-6 last:pb-6";
     item.innerHTML = `
-      <div class="md:col-span-4 space-y-1">
-        <h4 class="text-base font-bold text-white tracking-tight">${exp.company}</h4>
-        <p class="text-xs font-mono text-zinc-500">${exp.period}</p>
+      <div class="md:col-span-4 min-w-0 space-y-1">
+        <h4 class="text-base font-bold text-white tracking-tight break-words">${exp.company}</h4>
+        <p class="text-xs font-mono text-zinc-500">${exp.period[currentLang]}</p>
       </div>
-      <div class="md:col-span-8 space-y-2">
+      <div class="md:col-span-8 min-w-0 space-y-2">
         <p class="text-sm font-medium text-zinc-200">${exp.role[currentLang]}</p>
         <p class="text-sm text-zinc-400 leading-relaxed max-w-2xl">${exp.summary[currentLang]}</p>
       </div>

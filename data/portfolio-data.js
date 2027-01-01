@@ -14,48 +14,35 @@ export const PARTNERS = [
   "Ardy's Barbershop"
 ];
 
-export const TECH_STACK = [
-  "Flutter",
-  "Dart",
-  "Riverpod",
-  "BLoC",
-  "Provider",
-  "Clean Architecture",
-  "Kotlin",
-  "Jetpack Compose",
-  "Go (Gin/GORM)",
-  "React",
-  "Vue 3",
-  "Tailwind CSS",
-  "PostgreSQL",
-  "Supabase",
-  "Firebase",
-  "Docker"
-];
-
 export const EXPERIENCE = [
   {
     company: "Zerra Technology",
     role: {
-      en: "Software Engineer (Mobile & Full-Stack)",
-      id: "Software Engineer (Mobile & Full-Stack)"
+      en: "Software Engineer (Mobile & Full-Stack • Contract)",
+      id: "Software Engineer (Mobile & Full-Stack • Kontrak)"
     },
-    period: "Oktober 2026 — Present",
+    period: {
+      en: "Oct 2026 — Present",
+      id: "Okt 2026 — Sekarang"
+    },
     summary: {
-      en: "Architecting cross-platform Flutter applications, Go (Gin/GORM) backend services, and Vue 3 admin dashboards for digital library and enterprise workflows.",
-      id: "Merancang aplikasi Flutter lintas platform, layanan backend Go (Gin/GORM), dan dashboard admin Vue 3 untuk perpustakaan digital serta alur kerja enterprise."
+      en: "Building cross-platform Flutter mobile features, Go (Gin/GORM) REST APIs, and React/TypeScript admin workflows with CI/CD.",
+      id: "Mengembangkan fitur mobile Flutter lintas platform, REST API Go (Gin/GORM), dan alur admin React/TypeScript beserta CI/CD."
     }
   },
   {
     company: "PT Bejana Inovasi Global",
     role: {
-      en: "Mobile Application Developer",
-      id: "Mobile Application Developer"
+      en: "Mobile Application Developer (Internship)",
+      id: "Mobile Application Developer (Magang)"
     },
-    period: "Februari 2026 — Mei 2026",
+    period: {
+      en: "Feb 2026 — Jun 2026",
+      id: "Feb 2026 — Jun 2026"
+    },
     summary: {
-      en: "Delivered production Android and Flutter applications with Clean Architecture, offline-first sync, and real-time REST API integrations.",
-      id: "Mengembangkan aplikasi Android dan Flutter siap produksi dengan Clean Architecture, sinkronisasi offline-first, dan integrasi REST API real-time."
+      en: "Delivered Flutter mobile features across the Stori Studio ecosystem with Clean Architecture and hardware/API integrations.",
+      id: "Mengembangkan fitur mobile Flutter di ekosistem Stori Studio dengan Clean Architecture serta integrasi API dan perangkat."
     }
   },
   {
@@ -64,9 +51,12 @@ export const EXPERIENCE = [
       en: "Laboratory Assistant & Mobile Mentor",
       id: "Asisten Laboratorium & Mentor Mobile"
     },
-    period: "Ferbruari 2026 - present",
+    period: {
+      en: "Feb 2026 — Present",
+      id: "Feb 2026 — Sekarang"
+    },
     summary: {
-      en: "Mentored undergraduate students in mobile engineering, Kotlin, Jetpack Compose, and software architecture best practices.",
+      en: "Mentoring undergraduate students in mobile engineering, Kotlin, Jetpack Compose, and software architecture best practices.",
       id: "Membimbing mahasiswa dalam rekayasa aplikasi mobile, Kotlin, Jetpack Compose, dan praktik terbaik arsitektur perangkat lunak."
     }
   }
@@ -76,34 +66,35 @@ export const PROJECTS = [
   {
     id: "ardys-barbershop",
     title: "Ardy's Barbershop",
-    year: "2024",
-    category: "Web App • Booking",
+    year: "2026",
+    category: "Flutter Web • Booking",
     tagline: {
-      en: "Modern barbershop booking & queue management platform",
-      id: "Platform reservasi & manajemen antrean barbershop modern"
+      en: "Barbershop booking & queue management web app",
+      id: "Aplikasi web reservasi & manajemen antrean barbershop"
     },
     summary: {
-      en: "A streamlined booking and service showcase platform built for Ardy's Barbershop, enabling customers to pick barbers, schedule slots, and track real-time queue status.",
-      id: "Platform reservasi dan etalase layanan untuk Ardy's Barbershop yang memudahkan pelanggan memilih kapster, menjadwalkan sesi, dan memantau antrean secara real-time."
+      en: "A Flutter Web booking and service showcase platform for Ardy's Barbershop, supporting customer scheduling, barber selection, and operational tracking.",
+      id: "Platform reservasi dan etalase layanan berbasis Flutter Web untuk Ardy's Barbershop dengan pemilihan jadwal, kapster, dan pelacakan operasional."
     },
     stack: ["Flutter", "Supabase"],
     highlights: [
       {
         title: { en: "Slot & Barber Selection", id: "Pemilihan Jadwal & Kapster" },
         desc: {
-          en: "Interactive booking flow with instant availability checks and zero double-booking.",
-          id: "Alur reservasi interaktif dengan pengecekan ketersediaan instan tanpa bentrok jadwal."
+          en: "Interactive booking flow structured around session availability and barber assignment.",
+          id: "Alur reservasi interaktif yang disusun mengikuti ketersediaan sesi dan penugasan kapster."
         }
       },
       {
-        title: { en: "Responsive Editorial UI", id: "UI Editorial Responsif" },
+        title: { en: "Responsive Web Delivery", id: "Pengiriman Web Responsif" },
         desc: {
-          en: "Fast-loading mobile-first interface tailored for walk-in and online customers.",
-          id: "Antarmuka mobile-first yang ringan untuk pelanggan walk-in maupun online."
+          en: "Flutter Web interface tailored for customers accessing services from mobile or desktop browsers.",
+          id: "Antarmuka Flutter Web yang disesuaikan untuk akses pelanggan di browser mobile maupun desktop."
         }
       }
     ],
-    externalUrl: "https://github.com/shamhasan/",
+    externalUrl: "https://github.com/shamhasan/barber_app",
+    liveUrl: "https://ardysbarbershop.netlify.app/",
     accentClass: "text-amber-600",
     surfaceClass: "bg-slate-50",
     thumbnailSrc: "assets/projects/ardys_content.webp"
@@ -111,34 +102,35 @@ export const PROJECTS = [
   {
     id: "biblio",
     title: "Biblio",
-    year: "2024",
+    year: "2026",
     category: "Mobile App • Flutter",
     tagline: {
       en: "Personal reading tracker & book inventory companion",
       id: "Aplikasi pelacak bacaan & inventaris buku personal"
     },
     summary: {
-      en: "A clean Flutter application for cataloging personal book collections, logging reading sessions, and visualizing yearly reading milestones.",
-      id: "Aplikasi Flutter untuk mengatalogkan koleksi buku pribadi, mencatat sesi membaca, dan memvisualisasikan target bacaan tahunan."
+      en: "A Flutter application for cataloging personal book collections, logging reading sessions, and managing book inventory workflows.",
+      id: "Aplikasi Flutter untuk mengatalogkan koleksi buku pribadi, mencatat sesi membaca, dan mengelola alur inventaris buku."
     },
     stack: ["Flutter", "Dart", "Riverpod", "Clean Architecture"],
     highlights: [
       {
         title: { en: "Offline-First Catalog", id: "Katalog Offline-First" },
         desc: {
-          en: "Instant search and filtering across personal libraries without requiring an active connection.",
-          id: "Pencarian dan penyaringan instan pada koleksi pribadi tanpa bergantung pada koneksi internet."
+          en: "Local-first browsing and filtering across personal libraries without requiring constant connectivity.",
+          id: "Penelusuran dan penyaringan lokal pada koleksi pribadi tanpa bergantung pada koneksi terus-menerus."
         }
       },
       {
-        title: { en: "Reading Progress Analytics", id: "Analitik Progres Bacaan" },
+        title: { en: "Reading Progress Tracking", id: "Pelacakan Progres Bacaan" },
         desc: {
-          en: "Page-by-page session tracking with clean visual summaries.",
-          id: "Pelacakan sesi baca per halaman dengan ringkasan visual yang bersih."
+          en: "Structured reading logs and status summaries for ongoing and completed books.",
+          id: "Catatan progres baca dan ringkasan status untuk buku yang sedang maupun selesai dibaca."
         }
       }
     ],
-    externalUrl: "https://github.com/shamhasan/",
+    externalUrl: "https://github.com/shamhasan/biblio-project",
+    liveUrl: "https://shamhasan.github.io/biblio-project/",
     accentClass: "text-emerald-600",
     surfaceClass: "bg-zinc-50",
     thumbnailSrc: "assets/projects/biblio.webp"
@@ -146,34 +138,35 @@ export const PROJECTS = [
   {
     id: "bukubiruku",
     title: "BukuBiruKu",
-    year: "2024",
+    year: "2025",
     category: "Mobile App • FinTech",
     tagline: {
       en: "Digital ledger & cashflow tracker for small businesses",
       id: "Buku kas digital & pencatat arus kas untuk UMKM"
     },
     summary: {
-      en: "Designed for Indonesian MSMEs to replace paper ledgers with fast daily income/expense recording, debt reminders, and automated monthly profit summaries.",
-      id: "Dirancang untuk UMKM Indonesia guna menggantikan buku kas fisik dengan pencatatan pemasukan/pengeluaran cepat, pengingat piutang, dan ringkasan laba bulanan."
+      en: "A Flutter mobile ledger built for recording daily transactions, tracking balances, and reviewing periodic cashflow summaries.",
+      id: "Buku kas mobile berbasis Flutter untuk mencatat transaksi harian, memantau saldo, dan meninjau ringkasan arus kas berkala."
     },
     stack: ["Flutter", "Dart", "BLoC", "Firebase"],
     highlights: [
       {
-        title: { en: "3-Tap Transaction Entry", id: "Catat Transaksi 3 Ketukan" },
+        title: { en: "Fast Transaction Entry", id: "Input Transaksi Cepat" },
         desc: {
-          en: "Optimized input flow for busy shop owners to record sales in seconds.",
-          id: "Alur input ringkas agar pemilik usaha dapat mencatat penjualan dalam hitungan detik."
+          en: "Streamlined entry forms focused on low-friction daily income and expense logging.",
+          id: "Form pencatatan ringkas yang fokus pada input pemasukan dan pengeluaran harian."
         }
       },
       {
-        title: { en: "Automated Cashflow Reports", id: "Laporan Arus Kas Otomatis" },
+        title: { en: "Cashflow Summaries", id: "Ringkasan Arus Kas" },
         desc: {
-          en: "Clear daily and monthly breakdowns with exportable summaries.",
-          id: "Rincian harian dan bulanan yang jelas dengan ringkasan siap ekspor."
+          en: "Organized periodic views to inspect balances and historical movement.",
+          id: "Tampilan periodik yang terstruktur untuk memeriksa saldo dan riwayat mutasi."
         }
       }
     ],
-    externalUrl: "https://github.com/shamhasan/",
+    externalUrl: "https://github.com/shamhasan/bukubiruku",
+    liveUrl: "https://shamhasan.github.io/bukubiruku/",
     accentClass: "text-blue-600",
     surfaceClass: "bg-slate-50",
     thumbnailSrc: "assets/projects/bukubiruku.webp"
@@ -188,23 +181,23 @@ export const PROJECTS = [
       id: "Aplikasi dzikir harian, jadwal shalat & refleksi minimalis"
     },
     summary: {
-      en: "A distraction-free spiritual companion featuring accurate prayer schedules, haptic dhikr counters, and curated morning/evening adhkar.",
-      id: "Pendamping ibadah bebas distraksi dengan jadwal shalat akurat, penghitung dzikir haptik, serta kumpulan dzikir pagi dan petang."
+      en: "A distraction-free spiritual companion featuring prayer schedules, dhikr counters, and curated daily adhkar.",
+      id: "Pendamping ibadah bebas distraksi dengan jadwal shalat, penghitung dzikir, serta kumpulan dzikir harian."
     },
-    stack: ["Flutter", "Firebase", "Android", "Kotlin", "Jetpack Compose", "Clean Architecture"],
+    stack: ["Flutter", "Kotlin", "Jetpack Compose"],
     highlights: [
       {
-        title: { en: "Tactile Haptic Counter", id: "Penghitung Haptik Taktil" },
+        title: { en: "Tactile Counter Flow", id: "Alur Penghitung Taktil" },
         desc: {
-          en: "Subtle vibration feedback allowing eyes-free dhikr counting.",
-          id: "Umpan balik getaran halus untuk menghitung dzikir tanpa perlu melihat layar."
+          en: "Focused counter interactions designed for comfortable repeat sessions.",
+          id: "Interaksi penghitung terfokus yang dirancang untuk sesi berulang yang nyaman."
         }
       },
       {
-        title: { en: "Zero-Clutter Typography", id: "Tipografi Bersih Tanpa Distraksi" },
+        title: { en: "Clean Reading Layout", id: "Tata Letak Baca Bersih" },
         desc: {
-          en: "High-contrast Arabic and translation rendering built with Jetpack Compose.",
-          id: "Tampilan teks Arab dan terjemahan kontras tinggi yang dibangun dengan Jetpack Compose."
+          en: "Readable typography and structured sections across Flutter and Jetpack Compose UI work.",
+          id: "Tipografi mudah dibaca dan pembagian seksi yang rapi pada UI Flutter serta Jetpack Compose."
         }
       }
     ],
@@ -216,30 +209,30 @@ export const PROJECTS = [
   {
     id: "stori-studio",
     title: "Stori Studio",
-    year: "2024",
-    category: "Web Platform • Creative",
+    year: "2026",
+    category: "Mobile App • Flutter",
     tagline: {
-      en: "Interactive storytelling & visual content workspace",
-      id: "Ruang kerja storytelling interaktif & konten visual"
+      en: "Flutter mobile suite for photo sessions & print workflows",
+      id: "Rangkaian aplikasi mobile Flutter untuk sesi foto & alur cetak"
     },
     summary: {
-      en: "A collaborative web studio for crafting structured visual narratives, storyboards, and media-rich presentations with smooth editorial layouts.",
-      id: "Studio web kolaboratif untuk menyusun narasi visual terstruktur, storyboard, dan presentasi kaya media dengan tata letak editorial."
+      en: "Mobile Flutter engineering across the Stori Studio suite, covering session flows, media editing, and device-connected output.",
+      id: "Pengembangan mobile Flutter di ekosistem Stori Studio yang mencakup alur sesi, penyuntingan media, dan output terhubung perangkat."
     },
-    stack: ["React", "Tailwind CSS", "Go (Gin/GORM)", "PostgreSQL"],
+    stack: ["Flutter", "Dart"],
     highlights: [
       {
-        title: { en: "Modular Story Blocks", id: "Blok Cerita Modular" },
+        title: { en: "Multi-App Mobile Flows", id: "Alur Mobile Multi-Aplikasi" },
         desc: {
-          en: "Drag-and-reorder narrative blocks with live preview rendering.",
-          id: "Susun dan atur ulang blok narasi dengan pratinjau langsung."
+          en: "Consistent Flutter UI and state handling across capture, gallery, and booth experiences.",
+          id: "UI Flutter dan pengelolaan state yang konsisten pada alur tangkapan, galeri, dan booth."
         }
       },
       {
-        title: { en: "High-Speed Go Backend", id: "Backend Go Berperforma Tinggi" },
+        title: { en: "Device & Media Pipeline", id: "Pipeline Perangkat & Media" },
         desc: {
-          en: "Low-latency APIs backed by PostgreSQL for reliable asset and draft persistence.",
-          id: "API berlatensi rendah dengan PostgreSQL untuk penyimpanan draf dan aset yang andal."
+          en: "Image processing and output handling built for dependable on-site sessions.",
+          id: "Pemrosesan gambar dan penanganan output yang disiapkan untuk sesi di lapangan."
         }
       }
     ],
@@ -251,30 +244,30 @@ export const PROJECTS = [
   {
     id: "zerra-digital-library",
     title: "Zerra Digital Library",
-    year: "2025",
+    year: "2026",
     category: "Full-Stack • Enterprise",
     tagline: {
-      en: "End-to-end digital library ecosystem with admin & reader apps",
-      id: "Ekosistem perpustakaan digital menyeluruh dengan aplikasi pembaca & admin"
+      en: "Digital library ecosystem with admin portal, API & mobile reader",
+      id: "Ekosistem perpustakaan digital dengan portal admin, API & pembaca mobile"
     },
     summary: {
-      en: "A complete digital library platform engineered at Zerra Technologies, combining a high-concurrency Go backend, a Vue 3 administrative portal, and a cross-platform reader experience.",
-      id: "Platform perpustakaan digital lengkap yang dikembangkan di Zerra Technologies, menggabungkan backend Go berkonkurensi tinggi, portal admin Vue 3, dan pengalaman baca lintas platform."
+      en: "Digital library platform work at Zerra Technology, connecting Go (Gin/GORM) backend services, a React/TypeScript admin portal, and Flutter mobile experiences.",
+      id: "Pengembangan platform perpustakaan digital di Zerra Technology yang menghubungkan layanan backend Go (Gin/GORM), portal admin React/TypeScript, dan aplikasi mobile Flutter."
     },
-    stack: ["Go (Gin/GORM)", "Vue 3", "PostgreSQL", "Flutter", "Docker"],
+    stack: ["Go (Gin/GORM)", "React", "TypeScript", "PostgreSQL", "Flutter", "Docker"],
     highlights: [
       {
-        title: { en: "Unified Multi-Client Architecture", id: "Arsitektur Multi-Klien Terpadu" },
+        title: { en: "API & Admin Integration", id: "Integrasi API & Admin" },
         desc: {
-          en: "Shared RESTful contracts serving web admin operators and mobile readers seamlessly.",
-          id: "Kontrak RESTful terpadu yang melayani operator admin web dan pembaca mobile secara mulus."
+          en: "REST endpoints, relational data modeling, and administrative workflows for catalog operations.",
+          id: "Endpoint REST, pemodelan data relasional, dan alur administrasi untuk operasional katalog."
         }
       },
       {
-        title: { en: "Role-Based Catalog & Lending", id: "Katalog & Peminjaman Berbasis Peran" },
+        title: { en: "Reader & Asset Workflows", id: "Alur Pembaca & Aset" },
         desc: {
-          en: "Granular access control, borrowing queues, and real-time inventory analytics.",
-          id: "Kontrol akses granular, antrean peminjaman, dan analitik inventaris real-time."
+          en: "Reading progress synchronization and multi-asset upload support across client surfaces.",
+          id: "Sinkronisasi progres baca serta dukungan unggah multi-aset di sisi klien."
         }
       }
     ],
@@ -308,7 +301,7 @@ export const CORE_STACK = [
   { label: "GIT", icon: "assets/stickers/git.webp" },
   { label: "GITHUB", icon: "assets/stickers/github.webp" },
   { label: "GITLAB", icon: "assets/stickers/gitlab.webp" },
-  { label: "DOCKER", icon: "assets/stickers/docker.webp" },
+  { label: "DOCKER", icon: "assets/stickers/docker.webp" }
 ];
 
 export const UI_COPY = {
@@ -348,7 +341,7 @@ export const UI_COPY = {
     footerCopied: "Copied!",
     footerCopyFailed: "Failed",
     footerCopyright: "© 2026 Ihtishamul Hasan. Crafted with Vanilla HTML, CSS & JS.",
-    workGithubCta: "Explore more on GitHub",
+    workGithubCta: "Explore more on GitHub"
   },
   id: {
     navWork: "KARYA",
@@ -386,6 +379,6 @@ export const UI_COPY = {
     footerCopied: "Tersalin!",
     footerCopyFailed: "Gagal",
     footerCopyright: "© 2026 Ihtishamul Hasan. Dibangun dengan HTML, CSS & JS Murni.",
-    workGithubCta: "Lihat proyek lainnya di GitHub",
+    workGithubCta: "Lihat proyek lainnya di GitHub"
   }
 };
